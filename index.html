@@ -3,4221 +3,634 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7efe7">
-  <title>Ever After Planner</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ivory: #fffaf2;
-      --ivory-strong: #fbf2e5;
-      --champagne: #ead8b7;
-      --champagne-soft: #f6ead8;
-      --rose: #d8a4a5;
-      --rose-soft: #f7e4e4;
-      --sage: #a7b59c;
-      --sage-soft: #e8eee3;
-      --gold: #b99654;
-      --gold-soft: #efe2c8;
-      --ink: #342f2b;
-      --ink-soft: #6c625b;
-      --muted: #8a8179;
-      --line: rgba(90, 71, 55, 0.14);
-      --panel: rgba(255, 252, 246, 0.76);
-      --panel-strong: rgba(255, 252, 246, 0.94);
-      --surface: #fffdf8;
-      --danger: #b8665f;
-      --warning: #c08b3f;
-      --success: #6e8b62;
-      --shadow-sm: 0 8px 24px rgba(75, 56, 40, 0.08);
-      --shadow: 0 18px 55px rgba(75, 56, 40, 0.13);
-      --shadow-lg: 0 28px 80px rgba(66, 46, 34, 0.18);
-      --radius-sm: 12px;
-      --radius: 18px;
-      --radius-lg: 26px;
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
-      --serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-      --sidebar: 292px;
-      --bottom-nav: 78px;
-      --bg:
-        radial-gradient(circle at 8% 8%, rgba(216, 164, 165, 0.22), transparent 30%),
-        radial-gradient(circle at 92% 0%, rgba(167, 181, 156, 0.2), transparent 34%),
-        linear-gradient(135deg, #fff9f0 0%, #f6eadb 46%, #eef2e8 100%);
-    }
-
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --ivory: #181513;
-      --ivory-strong: #221d1a;
-      --champagne: #6f5c3e;
-      --champagne-soft: #31291f;
-      --rose: #c48b8d;
-      --rose-soft: #352426;
-      --sage: #99aa8e;
-      --sage-soft: #263026;
-      --gold: #d0ae6d;
-      --gold-soft: #3a3124;
-      --ink: #f8eee4;
-      --ink-soft: #d3c5ba;
-      --muted: #aa9d93;
-      --line: rgba(255, 238, 220, 0.14);
-      --panel: rgba(38, 32, 28, 0.76);
-      --panel-strong: rgba(39, 33, 29, 0.95);
-      --surface: #201b18;
-      --danger: #e09089;
-      --warning: #dfb26e;
-      --success: #a0bc91;
-      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.2);
-      --shadow: 0 18px 55px rgba(0, 0, 0, 0.32);
-      --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.42);
-      --bg:
-        radial-gradient(circle at 8% 8%, rgba(196, 139, 141, 0.18), transparent 30%),
-        radial-gradient(circle at 92% 0%, rgba(153, 170, 142, 0.16), transparent 34%),
-        linear-gradient(135deg, #171310 0%, #241d18 50%, #1a2119 100%);
-    }
-
-    [data-theme-style="rose"] {
-      --rose: #d18d9f;
-      --rose-soft: #fae3ea;
-      --sage: #98b4a1;
-      --champagne: #ecd4b4;
-      --gold: #ba9153;
-    }
-
-    [data-theme-style="sage"] {
-      --rose: #c99a95;
-      --rose-soft: #f1e2de;
-      --sage: #8fa985;
-      --sage-soft: #e0eadb;
-      --champagne: #eadbbd;
-      --gold: #aa965c;
-    }
-
-    [data-theme-style="gold"] {
-      --rose: #c49a90;
-      --rose-soft: #f4e4dc;
-      --sage: #aab08a;
-      --champagne: #e5c98e;
-      --gold: #c0943f;
-      --gold-soft: #f2dfb8;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      min-height: 100%;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100%;
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 16px;
-      letter-spacing: 0;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-      background-size: 58px 58px;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.38), transparent 72%);
-      opacity: 0.5;
-    }
-
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-      color: inherit;
-    }
-
-    button,
-    select,
-    input,
-    textarea {
-      border-radius: var(--radius-sm);
-    }
-
-    button {
-      border: 0;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button:disabled {
-      cursor: not-allowed;
-      opacity: 0.55;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .app-shell {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr;
-      min-height: 100vh;
-      padding-bottom: calc(var(--bottom-nav) + 18px);
-    }
-
-    .sidebar {
-      display: none;
-    }
-
-    .mobile-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px 10px;
-      backdrop-filter: blur(20px);
-      background: linear-gradient(to bottom, rgba(255, 250, 242, 0.9), rgba(255, 250, 242, 0.58));
-      border-bottom: 1px solid var(--line);
-    }
-
-    [data-theme="dark"] .mobile-topbar {
-      background: linear-gradient(to bottom, rgba(24, 21, 19, 0.9), rgba(24, 21, 19, 0.58));
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(185, 150, 84, 0.38);
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--surface), var(--champagne-soft));
-      color: var(--gold);
-      box-shadow: var(--shadow-sm);
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    .brand-title {
-      margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-family: var(--serif);
-      font-size: 1.16rem;
-      line-height: 1.1;
-      font-weight: 700;
-    }
-
-    .brand-subtitle {
-      margin: 4px 0 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 650;
-    }
-
-    .icon-button,
-    .mini-button {
-      display: inline-grid;
-      place-items: center;
-      min-width: 44px;
-      min-height: 44px;
-      border: 1px solid var(--line);
-      background: var(--panel-strong);
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
-    }
-
-    .icon-button:hover,
-    .mini-button:hover {
-      transform: translateY(-1px);
-      border-color: rgba(185, 150, 84, 0.36);
-      box-shadow: var(--shadow);
-    }
-
-    .icon-button svg,
-    .mini-button svg {
-      width: 19px;
-      height: 19px;
-      stroke-width: 1.9;
-    }
-
-    .mobile-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .main {
-      width: 100%;
-      min-width: 0;
-      padding: 18px 16px 20px;
-    }
-
-    .section {
-      display: none;
-      animation: sectionIn 360ms var(--ease);
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    @keyframes sectionIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .section-hero {
-      display: grid;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .section-title-wrap {
-      min-width: 0;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 9px;
-      color: var(--gold);
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 18px;
-      height: 1px;
-      background: currentColor;
-      opacity: 0.6;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    p {
-      margin-top: 0;
-    }
-
-    .section h1 {
-      margin-bottom: 8px;
-      font-family: var(--serif);
-      font-size: clamp(2rem, 7vw, 4.4rem);
-      line-height: 0.94;
-      font-weight: 720;
-      max-width: 11ch;
-    }
-
-    .section-lede {
-      max-width: 64ch;
-      margin: 0;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-
-    .hero-panel {
-      display: grid;
-      gap: 12px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      background: linear-gradient(135deg, rgba(255, 252, 246, 0.74), rgba(248, 232, 221, 0.5));
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(24px);
-    }
-
-    [data-theme="dark"] .hero-panel {
-      background: linear-gradient(135deg, rgba(38, 32, 28, 0.82), rgba(45, 35, 33, 0.62));
-    }
-
-    .hero-panel-title {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .hero-panel-value {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 1.55rem;
-      line-height: 1;
-    }
-
-    .hero-panel small {
-      color: var(--ink-soft);
-      line-height: 1.45;
-    }
-
-    .top-controls,
-    .filter-row,
-    .form-grid,
-    .cards-grid,
-    .stats-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .top-controls {
-      grid-template-columns: 1fr;
-      margin-bottom: 14px;
-    }
-
-    .search-wrap {
-      position: relative;
-      min-width: 0;
-    }
-
-    .search-wrap svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .input,
-    .select,
-    .textarea {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: rgba(255, 253, 248, 0.86);
-      color: var(--ink);
-      outline: none;
-      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease);
-    }
-
-    [data-theme="dark"] .input,
-    [data-theme="dark"] .select,
-    [data-theme="dark"] .textarea {
-      background: rgba(32, 27, 24, 0.82);
-    }
-
-    .input,
-    .select {
-      min-height: 48px;
-      padding: 0 14px;
-    }
-
-    .input[type="date"] {
-      min-width: 0;
-    }
-
-    .textarea {
-      min-height: 104px;
-      padding: 14px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .search-wrap .input {
-      padding-left: 44px;
-    }
-
-    .input:focus,
-    .select:focus,
-    .textarea:focus {
-      border-color: rgba(185, 150, 84, 0.58);
-      box-shadow: 0 0 0 4px rgba(185, 150, 84, 0.12);
-      background: var(--surface);
-    }
-
-    .field {
-      display: grid;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .field label,
-    .field-label {
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 780;
-    }
-
-    .card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      box-shadow: var(--shadow-sm);
-      backdrop-filter: blur(22px);
-      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(185, 150, 84, 0.28);
-      box-shadow: var(--shadow);
-    }
-
-    .card-body {
-      position: relative;
-      z-index: 1;
-      padding: 16px;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .card-title-row h3,
-    .card-title-row h4 {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.25;
-    }
-
-    .card-title-row p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.35;
-    }
-
-    .subtle {
-      color: var(--muted);
-    }
-
-    .muted {
-      color: var(--ink-soft);
-    }
-
-    .mt-14 {
-      margin-top: 14px;
-    }
-
-    .mb-14 {
-      margin-bottom: 14px;
-    }
-
-    .item-fill {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .minw-0 {
-      min-width: 0;
-    }
-
-    .tight-title-row {
-      margin-bottom: 8px;
-    }
-
-    .task-note {
-      margin-top: 10px;
-    }
-
-    .metric {
-      display: grid;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .metric-label {
-      color: var(--muted);
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .metric-value {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 1.9rem;
-      line-height: 1;
-      font-weight: 720;
-    }
-
-    .metric-caption {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .pill,
-    .status-pill,
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: fit-content;
-      min-height: 28px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 10px;
-      background: rgba(255, 253, 248, 0.68);
-      color: var(--ink-soft);
-      font-size: 0.75rem;
-      font-weight: 780;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    [data-theme="dark"] .pill,
-    [data-theme="dark"] .status-pill,
-    [data-theme="dark"] .tag {
-      background: rgba(32, 27, 24, 0.68);
-    }
-
-    .status-pill.success {
-      border-color: rgba(110, 139, 98, 0.28);
-      background: rgba(110, 139, 98, 0.13);
-      color: var(--success);
-    }
-
-    .status-pill.warning {
-      border-color: rgba(192, 139, 63, 0.28);
-      background: rgba(192, 139, 63, 0.13);
-      color: var(--warning);
-    }
-
-    .status-pill.danger {
-      border-color: rgba(184, 102, 95, 0.28);
-      background: rgba(184, 102, 95, 0.13);
-      color: var(--danger);
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 46px;
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 0 16px;
-      background: var(--ink);
-      color: var(--ivory);
-      box-shadow: var(--shadow-sm);
-      font-weight: 790;
-      line-height: 1;
-      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease), border-color 180ms var(--ease);
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow);
-    }
-
-    .button.secondary {
-      border-color: var(--line);
-      background: var(--panel-strong);
-      color: var(--ink);
-    }
-
-    .button.soft {
-      border-color: rgba(185, 150, 84, 0.28);
-      background: var(--gold-soft);
-      color: var(--ink);
-    }
-
-    .button.danger {
-      border-color: rgba(184, 102, 95, 0.28);
-      background: rgba(184, 102, 95, 0.13);
-      color: var(--danger);
-    }
-
-    .button svg {
-      width: 18px;
-      height: 18px;
-      stroke-width: 2;
-    }
-
-    .mini-button {
-      min-width: 38px;
-      min-height: 38px;
-      border-radius: 999px;
-      background: rgba(255, 253, 248, 0.82);
-      box-shadow: none;
-    }
-
-    [data-theme="dark"] .mini-button {
-      background: rgba(32, 27, 24, 0.82);
-    }
-
-    .grid-2,
-    .grid-3,
-    .grid-4 {
-      display: grid;
-      gap: 12px;
-    }
-
-    .stats-grid {
-      grid-template-columns: 1fr;
-      margin-bottom: 14px;
-    }
-
-    .cards-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .wide-card {
-      grid-column: 1 / -1;
-    }
-
-    .countdown-card {
-      min-height: 310px;
-      background:
-        linear-gradient(135deg, rgba(255, 252, 246, 0.8), rgba(232, 238, 227, 0.58)),
-        radial-gradient(circle at 12% 16%, rgba(216, 164, 165, 0.28), transparent 32%);
-    }
-
-    [data-theme="dark"] .countdown-card {
-      background:
-        linear-gradient(135deg, rgba(39, 33, 29, 0.86), rgba(38, 48, 38, 0.58)),
-        radial-gradient(circle at 12% 16%, rgba(196, 139, 141, 0.18), transparent 32%);
-    }
-
-    .countdown-content {
-      display: grid;
-      gap: 18px;
-      height: 100%;
-    }
-
-    .countdown-number {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(3.8rem, 24vw, 7rem);
-      line-height: 0.82;
-      font-weight: 760;
-      color: var(--ink);
-    }
-
-    .countdown-label {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 760;
-      text-transform: uppercase;
-    }
-
-    .quote {
-      margin: auto 0 0;
-      padding: 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(255, 253, 248, 0.54);
-      color: var(--ink-soft);
-      line-height: 1.55;
-    }
-
-    [data-theme="dark"] .quote {
-      background: rgba(32, 27, 24, 0.54);
-    }
-
-    .ring-wrap {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .progress-ring {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 116px;
-      height: 116px;
-      border-radius: 50%;
-      background: var(--surface);
-      box-shadow: inset 0 0 0 1px var(--line);
-    }
-
-    .progress-ring svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .ring-bg,
-    .ring-fg {
-      fill: none;
-      stroke-width: 9;
-    }
-
-    .ring-bg {
-      stroke: rgba(185, 150, 84, 0.14);
-    }
-
-    .ring-fg {
-      stroke: var(--gold);
-      stroke-linecap: round;
-      transition: stroke-dasharray 420ms var(--ease);
-    }
-
-    .progress-ring span {
-      position: relative;
-      z-index: 1;
-      font-family: var(--serif);
-      font-size: 1.55rem;
-      font-weight: 720;
-    }
-
-    .meter {
-      display: block;
-      width: 100%;
-      height: 10px;
-      overflow: hidden;
-      appearance: none;
-      -webkit-appearance: none;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(185, 150, 84, 0.16);
-    }
-
-    .meter::-webkit-progress-bar {
-      border-radius: 999px;
-      background: rgba(185, 150, 84, 0.16);
-    }
-
-    .meter::-webkit-progress-value {
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--rose), var(--gold), var(--sage));
-    }
-
-    .meter::-moz-progress-bar {
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--rose), var(--gold), var(--sage));
-    }
-
-    .meter.danger::-webkit-progress-value {
-      background: linear-gradient(90deg, var(--warning), var(--danger));
-    }
-
-    .meter.danger::-moz-progress-bar {
-      background: linear-gradient(90deg, var(--warning), var(--danger));
-    }
-
-    .list-stack {
-      display: grid;
-      gap: 10px;
-    }
-
-    .compact-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-width: 0;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 11px;
-      background: rgba(255, 253, 248, 0.58);
-    }
-
-    [data-theme="dark"] .compact-item {
-      background: rgba(32, 27, 24, 0.5);
-    }
-
-    .compact-item strong {
-      display: block;
-      margin-bottom: 3px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: 0.92rem;
-    }
-
-    .compact-item small {
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .empty-state {
-      display: grid;
-      place-items: center;
-      gap: 10px;
-      min-height: 220px;
-      border: 1px dashed rgba(185, 150, 84, 0.34);
-      border-radius: var(--radius);
-      padding: 24px;
-      background: rgba(255, 253, 248, 0.52);
-      text-align: center;
-    }
-
-    [data-theme="dark"] .empty-state {
-      background: rgba(32, 27, 24, 0.42);
-    }
-
-    .empty-illustration {
-      position: relative;
-      width: 112px;
-      height: 82px;
-      border: 1px solid rgba(185, 150, 84, 0.26);
-      border-radius: 32px 32px 16px 16px;
-      background:
-        linear-gradient(135deg, rgba(216, 164, 165, 0.22), transparent 55%),
-        var(--champagne-soft);
-      box-shadow: inset 0 -12px 28px rgba(185, 150, 84, 0.12);
-    }
-
-    .empty-illustration::before,
-    .empty-illustration::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(167, 181, 156, 0.48);
-    }
-
-    .empty-illustration::before {
-      width: 34px;
-      height: 34px;
-      left: 18px;
-      top: 16px;
-    }
-
-    .empty-illustration::after {
-      width: 42px;
-      height: 42px;
-      right: 18px;
-      top: 12px;
-      background: rgba(216, 164, 165, 0.48);
-    }
-
-    .empty-state h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 1.25rem;
-    }
-
-    .empty-state p {
-      max-width: 34ch;
-      margin: 0;
-      color: var(--ink-soft);
-      line-height: 1.55;
-    }
-
-    .expense-card,
-    .food-card,
-    .guest-card,
-    .vendor-card,
-    .task-card,
-    .schedule-card {
-      display: grid;
-      gap: 13px;
-    }
-
-    .item-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .money-row,
-    .detail-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .money {
-      font-family: var(--serif);
-      font-size: 1.55rem;
-      line-height: 1;
-      font-weight: 720;
-    }
-
-    .food-menu-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .food-menu-toolbar .select {
-      max-width: 260px;
-    }
-
-    .food-cost-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .food-cost-box {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 10px 8px;
-      background: rgba(255, 253, 248, 0.48);
-    }
-
-    [data-theme="dark"] .food-cost-box {
-      background: rgba(32, 27, 24, 0.42);
-    }
-
-    .food-cost-box strong {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-family: var(--serif);
-      font-size: 1.18rem;
-      line-height: 1;
-    }
-
-    .food-cost-box span {
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 760;
-    }
-
-    .chart-card {
-      min-height: 320px;
-    }
-
-    .pie-wrap {
-      display: grid;
-      gap: 16px;
-      justify-items: center;
-    }
-
-    .pie-canvas {
-      width: min(210px, 64vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: rgba(185, 150, 84, 0.12);
-      box-shadow: inset 0 0 0 14px rgba(255, 253, 248, 0.76), var(--shadow-sm);
-    }
-
-    [data-theme="dark"] .pie-canvas {
-      box-shadow: inset 0 0 0 14px rgba(32, 27, 24, 0.86), var(--shadow-sm);
-    }
-
-    .legend {
-      display: grid;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .legend-row {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 8px;
-      color: var(--ink-soft);
-      font-size: 0.86rem;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
-
-    .legend-color-0 { background: var(--gold); }
-    .legend-color-1 { background: var(--rose); }
-    .legend-color-2 { background: var(--sage); }
-    .legend-color-3 { background: var(--champagne); }
-    .legend-color-4 { background: #b9a9a2; }
-    .legend-color-5 { background: #9cae9d; }
-
-    .chip-bride { background: var(--rose); }
-    .chip-groom { background: var(--sage); }
-    .chip-friends { background: var(--gold); }
-    .chip-coworkers { background: #8b99a0; }
-
-    .guest-avatar {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      flex: 0 0 auto;
-      border-radius: 50%;
-      background: var(--rose-soft);
-      color: var(--ink);
-      font-family: var(--serif);
-      font-weight: 760;
-      box-shadow: inset 0 0 0 1px rgba(216, 164, 165, 0.28);
-    }
-
-    .guest-card-head {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .guest-card-head h3 {
-      margin: 0 0 4px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: 1rem;
-    }
-
-    .guest-card-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .side-bride {
-      background: rgba(216, 164, 165, 0.16);
-      color: #9f6568;
-    }
-
-    .side-groom {
-      background: rgba(167, 181, 156, 0.18);
-      color: #6e7f62;
-    }
-
-    .side-friends {
-      background: rgba(185, 150, 84, 0.16);
-      color: #8a6b34;
-    }
-
-    .side-coworkers {
-      background: rgba(130, 141, 148, 0.15);
-      color: #637079;
-    }
-
-    .seating-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .guest-pool,
-    .table-board {
-      min-width: 0;
-    }
-
-    .guest-chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-height: 74px;
-      border: 1px dashed rgba(185, 150, 84, 0.28);
-      border-radius: var(--radius);
-      padding: 12px;
-      background: rgba(255, 253, 248, 0.42);
-      transition: background 180ms var(--ease), border-color 180ms var(--ease);
-    }
-
-    [data-theme="dark"] .guest-chip-list {
-      background: rgba(32, 27, 24, 0.4);
-    }
-
-    .guest-chip-list.drag-over,
-    .table-guests.drag-over {
-      border-color: var(--gold);
-      background: rgba(185, 150, 84, 0.12);
-    }
-
-    .guest-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 36px;
-      max-width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 5px 10px;
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      color: var(--ink);
-      font-size: 0.82rem;
-      font-weight: 760;
-      touch-action: none;
-      cursor: grab;
-      transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
-    }
-
-    .guest-chip:active {
-      cursor: grabbing;
-      transform: scale(0.98);
-    }
-
-    .guest-chip.dragging {
-      opacity: 0.58;
-      box-shadow: var(--shadow);
-    }
-
-    .guest-chip.selected {
-      border-color: rgba(185, 150, 84, 0.62);
-      box-shadow: 0 0 0 4px rgba(185, 150, 84, 0.16), var(--shadow-sm);
-    }
-
-    .chip-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--rose);
-    }
-
-    .tables-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    .table-card {
-      display: grid;
-      gap: 12px;
-      min-height: 220px;
-      border-radius: 28px;
-    }
-
-    .table-card .card-body {
-      display: grid;
-      gap: 12px;
-    }
-
-    .table-visual {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 128px;
-      height: 128px;
-      margin: 0 auto;
-      border: 1px solid rgba(185, 150, 84, 0.34);
-      border-radius: 50%;
-      background:
-        radial-gradient(circle, rgba(255, 253, 248, 0.96) 0 45%, rgba(234, 216, 183, 0.34) 46% 100%);
-      box-shadow: inset 0 0 0 12px rgba(255, 255, 255, 0.28), var(--shadow-sm);
-      text-align: center;
-    }
-
-    [data-theme="dark"] .table-visual {
-      background:
-        radial-gradient(circle, rgba(32, 27, 24, 0.96) 0 45%, rgba(111, 92, 62, 0.34) 46% 100%);
-      box-shadow: inset 0 0 0 12px rgba(255, 255, 255, 0.03), var(--shadow-sm);
-    }
-
-    .table-visual strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1rem;
-      line-height: 1.1;
-    }
-
-    .table-visual span {
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 760;
-    }
-
-    .table-guests {
-      display: flex;
-      flex-wrap: wrap;
-      align-content: flex-start;
-      gap: 8px;
-      min-height: 78px;
-      border: 1px dashed rgba(185, 150, 84, 0.28);
-      border-radius: var(--radius);
-      padding: 10px;
-      background: rgba(255, 253, 248, 0.42);
-    }
-
-    [data-theme="dark"] .table-guests {
-      background: rgba(32, 27, 24, 0.4);
-    }
-
-    .capacity-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 760;
-    }
-
-    .calendar-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .month-card {
-      min-height: 280px;
-    }
-
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .calendar-day,
-    .calendar-label {
-      min-height: 38px;
-      border-radius: 12px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 0.74rem;
-    }
-
-    .calendar-label {
-      color: var(--muted);
-      font-weight: 780;
-      min-height: auto;
-    }
-
-    .calendar-day {
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      background: rgba(255, 253, 248, 0.46);
-      color: var(--ink-soft);
-    }
-
-    [data-theme="dark"] .calendar-day {
-      background: rgba(32, 27, 24, 0.44);
-    }
-
-    .calendar-day.has-task {
-      background: rgba(216, 164, 165, 0.18);
-      color: var(--ink);
-      font-weight: 800;
-      box-shadow: inset 0 -3px 0 rgba(216, 164, 165, 0.38);
-    }
-
-    .calendar-day.wedding-day {
-      background: rgba(185, 150, 84, 0.22);
-      color: var(--ink);
-      box-shadow: inset 0 -3px 0 rgba(185, 150, 84, 0.6);
-    }
-
-    .task-card.completed {
-      animation: taskComplete 460ms var(--ease);
-    }
-
-    @keyframes taskComplete {
-      0% {
-        transform: scale(1);
-      }
-      40% {
-        transform: scale(0.98);
-      }
-      70% {
-        transform: scale(1.02);
-      }
-      100% {
-        transform: scale(1);
-      }
-    }
-
-    .task-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .check-button {
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: var(--surface);
-      color: transparent;
-      transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
-    }
-
-    .check-button.checked {
-      border-color: rgba(110, 139, 98, 0.3);
-      background: var(--success);
-      color: var(--ivory);
-    }
-
-    .check-button:hover {
-      transform: scale(1.04);
-    }
-
-    .check-button svg {
-      width: 17px;
-      height: 17px;
-      stroke-width: 2.5;
-    }
-
-    .timeline-day {
-      display: grid;
-      gap: 10px;
-      position: relative;
-      padding-left: 18px;
-    }
-
-    .timeline-day::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 8px;
-      bottom: 8px;
-      width: 1px;
-      background: var(--line);
-    }
-
-    .timeline-block {
-      position: relative;
-      display: grid;
-      gap: 7px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      background: rgba(255, 253, 248, 0.52);
-    }
-
-    [data-theme="dark"] .timeline-block {
-      background: rgba(32, 27, 24, 0.42);
-    }
-
-    .timeline-block::before {
-      content: "";
-      position: absolute;
-      left: -18px;
-      top: 17px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(185, 150, 84, 0.16);
-    }
-
-    .timeline-block strong {
-      font-size: 0.94rem;
-    }
-
-    .timeline-block small {
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .vendor-card {
-      min-height: 260px;
-    }
-
-    .vendor-score {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .score-box {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 10px 8px;
-      background: rgba(255, 253, 248, 0.48);
-      text-align: center;
-    }
-
-    [data-theme="dark"] .score-box {
-      background: rgba(32, 27, 24, 0.42);
-    }
-
-    .score-box strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      line-height: 1;
-    }
-
-    .score-box span {
-      color: var(--muted);
-      font-size: 0.7rem;
-      font-weight: 760;
-    }
-
-    .settings-panel {
-      display: grid;
-      gap: 14px;
-    }
-
-    .theme-swatches {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .swatch-button {
-      display: grid;
-      gap: 9px;
-      min-height: 92px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 12px;
-      background: var(--panel-strong);
-      text-align: left;
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
-    }
-
-    .swatch-button:hover,
-    .swatch-button.active {
-      transform: translateY(-1px);
-      border-color: rgba(185, 150, 84, 0.48);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .swatch-strip {
-      display: flex;
-      gap: 4px;
-    }
-
-    .swatch-strip span {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.5);
-    }
-
-    .swatch-classic span:nth-child(1) { background: #fffaf2; }
-    .swatch-classic span:nth-child(2) { background: #ead8b7; }
-    .swatch-classic span:nth-child(3) { background: #d8a4a5; }
-    .swatch-classic span:nth-child(4) { background: #a7b59c; }
-    .swatch-rose span:nth-child(1) { background: #fff8f5; }
-    .swatch-rose span:nth-child(2) { background: #fae3ea; }
-    .swatch-rose span:nth-child(3) { background: #d18d9f; }
-    .swatch-rose span:nth-child(4) { background: #98b4a1; }
-    .swatch-sage span:nth-child(1) { background: #fbfaf2; }
-    .swatch-sage span:nth-child(2) { background: #e0eadb; }
-    .swatch-sage span:nth-child(3) { background: #8fa985; }
-    .swatch-sage span:nth-child(4) { background: #aa965c; }
-    .swatch-gold span:nth-child(1) { background: #fff9ee; }
-    .swatch-gold span:nth-child(2) { background: #f2dfb8; }
-    .swatch-gold span:nth-child(3) { background: #c0943f; }
-    .swatch-gold span:nth-child(4) { background: #aab08a; }
-
-    .swatch-button strong {
-      font-size: 0.86rem;
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px;
-      background: rgba(255, 253, 248, 0.44);
-    }
-
-    [data-theme="dark"] .toggle-row {
-      background: rgba(32, 27, 24, 0.42);
-    }
-
-    .toggle {
-      position: relative;
-      width: 56px;
-      height: 32px;
-      flex: 0 0 auto;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: rgba(108, 98, 91, 0.22);
-      transition: background 180ms var(--ease);
-    }
-
-    .toggle::after {
-      content: "";
-      position: absolute;
-      left: 4px;
-      top: 4px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-      transition: transform 180ms var(--ease);
-    }
-
-    .toggle.active {
-      background: var(--gold);
-    }
-
-    .toggle.active::after {
-      transform: translateX(24px);
-    }
-
-    .bottom-nav {
-      position: fixed;
-      z-index: 45;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
-      min-height: 66px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 7px;
-      background: rgba(255, 252, 246, 0.86);
-      box-shadow: var(--shadow-lg);
-      backdrop-filter: blur(26px);
-    }
-
-    [data-theme="dark"] .bottom-nav {
-      background: rgba(32, 27, 24, 0.9);
-    }
-
-    .nav-button {
-      display: grid;
-      place-items: center;
-      gap: 2px;
-      min-width: 0;
-      min-height: 50px;
-      border-radius: 18px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.63rem;
-      font-weight: 760;
-      transition: background 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
-    }
-
-    .nav-button svg {
-      width: 20px;
-      height: 20px;
-      stroke-width: 1.9;
-    }
-
-    .nav-button.active {
-      background: var(--gold-soft);
-      color: var(--ink);
-    }
-
-    .nav-button:hover {
-      transform: translateY(-1px);
-    }
-
-    .fab {
-      position: fixed;
-      z-index: 44;
-      right: 18px;
-      bottom: calc(var(--bottom-nav) + 25px);
-      display: inline-grid;
-      place-items: center;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--ink), #6b5540);
-      color: var(--ivory);
-      box-shadow: var(--shadow-lg);
-      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
-    }
-
-    .fab:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 28px 80px rgba(66, 46, 34, 0.28);
-    }
-
-    .fab svg {
-      width: 26px;
-      height: 26px;
-      stroke-width: 2;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      z-index: 80;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(36, 28, 23, 0.38);
-      backdrop-filter: blur(18px);
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-      animation: fadeIn 180ms var(--ease);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal {
-      width: min(760px, 100%);
-      max-height: min(90vh, 860px);
-      overflow: auto;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: var(--panel-strong);
-      box-shadow: var(--shadow-lg);
-      animation: modalIn 260ms var(--ease);
-    }
-
-    @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .modal-header,
-    .modal-footer {
-      position: sticky;
-      z-index: 1;
-      background: var(--panel-strong);
-      backdrop-filter: blur(18px);
-    }
-
-    .modal-header {
-      top: 0;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 18px 12px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .modal-header h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 1.6rem;
-      line-height: 1.05;
-    }
-
-    .modal-header p {
-      margin: 7px 0 0;
-      color: var(--ink-soft);
-      line-height: 1.45;
-    }
-
-    .modal-content {
-      padding: 18px;
-    }
-
-    .modal-footer {
-      bottom: 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
-      padding: 14px 18px 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .onboarding-illustration {
-      position: relative;
-      overflow: hidden;
-      min-height: 180px;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      margin-bottom: 18px;
-      background:
-        linear-gradient(145deg, rgba(255, 253, 248, 0.88), rgba(234, 216, 183, 0.44)),
-        radial-gradient(circle at 18% 22%, rgba(216, 164, 165, 0.36), transparent 28%),
-        radial-gradient(circle at 82% 36%, rgba(167, 181, 156, 0.32), transparent 34%);
-    }
-
-    [data-theme="dark"] .onboarding-illustration {
-      background:
-        linear-gradient(145deg, rgba(39, 33, 29, 0.88), rgba(111, 92, 62, 0.28)),
-        radial-gradient(circle at 18% 22%, rgba(196, 139, 141, 0.26), transparent 28%),
-        radial-gradient(circle at 82% 36%, rgba(153, 170, 142, 0.24), transparent 34%);
-    }
-
-    .onboarding-illustration::before {
-      content: "";
-      position: absolute;
-      width: 160px;
-      height: 160px;
-      left: 50%;
-      top: 42px;
-      transform: translateX(-50%) rotate(45deg);
-      border: 2px solid rgba(185, 150, 84, 0.38);
-      border-radius: 46% 54% 48% 52%;
-    }
-
-    .onboarding-illustration::after {
-      content: "Ever After";
-      position: absolute;
-      left: 50%;
-      top: 84px;
-      transform: translateX(-50%);
-      color: var(--gold);
-      font-family: var(--serif);
-      font-size: 1.7rem;
-      font-weight: 760;
-    }
-
-    .toast {
-      position: fixed;
-      z-index: 100;
-      left: 50%;
-      bottom: calc(var(--bottom-nav) + 98px);
-      width: min(430px, calc(100% - 32px));
-      transform: translateX(-50%) translateY(20px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 12px 16px;
-      background: var(--panel-strong);
-      box-shadow: var(--shadow-lg);
-      color: var(--ink);
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
-    }
-
-    .toast.active {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .drop-hint {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.45;
-    }
-
-    @media (min-width: 620px) {
-      .main {
-        padding: 24px;
-      }
-
-      .top-controls {
-        grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(160px, 220px));
-        align-items: center;
-      }
-
-      .stats-grid,
-      .grid-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .grid-3,
-      .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .form-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .field.full,
-      .textarea-field {
-        grid-column: 1 / -1;
-      }
-
-      .tables-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .theme-swatches {
-        max-width: 520px;
-      }
-    }
-
-    @media (min-width: 960px) {
-      .app-shell {
-        grid-template-columns: var(--sidebar) 1fr;
-        padding-bottom: 0;
-      }
-
-      .mobile-topbar,
-      .bottom-nav {
-        display: none;
-      }
-
-      .sidebar {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        height: 100vh;
-        padding: 22px 18px;
-        border-right: 1px solid var(--line);
-        background: rgba(255, 250, 242, 0.72);
-        backdrop-filter: blur(26px);
-      }
-
-      [data-theme="dark"] .sidebar {
-        background: rgba(24, 21, 19, 0.72);
-      }
-
-      .sidebar .brand {
-        padding: 4px 4px 10px;
-      }
-
-      .nav-list {
-        display: grid;
-        gap: 7px;
-      }
-
-      .sidebar .nav-button {
-        grid-template-columns: 24px 1fr;
-        justify-items: start;
-        gap: 12px;
-        min-height: 48px;
-        padding: 0 14px;
-        font-size: 0.9rem;
-      }
-
-      .sidebar-footer {
-        display: grid;
-        gap: 10px;
-        margin-top: auto;
-      }
-
-      .wedding-mini {
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 14px;
-        background: var(--panel);
-        box-shadow: var(--shadow-sm);
-      }
-
-      .wedding-mini strong {
-        display: block;
-        margin-bottom: 4px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-family: var(--serif);
-        font-size: 1.1rem;
-      }
-
-      .wedding-mini span {
-        color: var(--muted);
-        font-size: 0.82rem;
-        line-height: 1.4;
-      }
-
-      .main {
-        max-width: 1480px;
-        margin: 0 auto;
-        padding: 34px 34px 52px;
-      }
-
-      .section-hero {
-        grid-template-columns: minmax(0, 1fr) minmax(290px, 380px);
-        align-items: end;
-        gap: 28px;
-        margin-bottom: 26px;
-      }
-
-      .dashboard-grid {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
-      }
-
-      .countdown-card {
-        grid-row: span 2;
-      }
-
-      .grid-3,
-      .cards-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .grid-4 {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      .stats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      .seating-layout {
-        grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
-        align-items: start;
-      }
-
-      .guest-pool {
-        position: sticky;
-        top: 28px;
-      }
-
-      .tables-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .calendar-layout {
-        grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.4fr);
-      }
-
-      .settings-panel {
-        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.7fr);
-        align-items: start;
-      }
-
-      .fab {
-        right: 34px;
-        bottom: 34px;
-      }
-
-      .toast {
-        bottom: 34px;
-      }
-    }
-
-    @media (min-width: 1220px) {
-      .cards-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-
-      .vendor-grid,
-      .guest-grid,
-      .budget-grid,
-      .task-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .tables-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <meta name="theme-color" content="#f7efe5">
+  <title>Soft Bloom Journal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Planner navigation">
+    <aside class="sidebar" aria-label="Journal navigation">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">E</div>
-        <div class="brand-text">
-          <p class="brand-title" data-couple-label>Ever After</p>
-          <p class="brand-subtitle" data-date-label>Wedding Planner</p>
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <div>
+          <p class="brand-title">Soft Bloom</p>
+          <p class="brand-subtitle">Personal Journal</p>
         </div>
       </div>
-      <nav class="nav-list" data-nav-desktop></nav>
-      <div class="sidebar-footer">
-        <div class="wedding-mini">
-          <strong data-mini-countdown>Set your wedding date</strong>
-          <span data-mini-budget>A calm little command center for a beautiful day.</span>
-        </div>
-        <button class="button secondary" type="button" data-action="open-settings">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2.06 2.06 0 0 1-2.91 2.91l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55v.17a2.06 2.06 0 0 1-4.12 0V21a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2.06 2.06 0 0 1-2.91-2.91l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H2.88a2.06 2.06 0 0 1 0-4.12h.17A1.7 1.7 0 0 0 4.6 8.33a1.7 1.7 0 0 0-.34-1.88L4.2 6.39a2.06 2.06 0 0 1 2.91-2.91l.06.06a1.7 1.7 0 0 0 1.88.34h.01a1.7 1.7 0 0 0 1-1.55v-.17a2.06 2.06 0 0 1 4.12 0v.17a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2.06 2.06 0 0 1 2.91 2.91l-.06.06a1.7 1.7 0 0 0-.34 1.88v.01a1.7 1.7 0 0 0 1.55 1h.17a2.06 2.06 0 0 1 0 4.12h-.17A1.7 1.7 0 0 0 19.4 15Z"/></svg>
-          Settings
-        </button>
+      <nav class="nav-list" id="sideNav"></nav>
+      <div class="sidebar-card">
+        <span class="small-label">Today's Streak</span>
+        <strong id="sideStreak">0 days</strong>
+        <p>Small daily reflections become a softer, clearer life.</p>
       </div>
     </aside>
 
-    <div>
-      <header class="mobile-topbar">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">E</div>
-          <div class="brand-text">
-            <p class="brand-title" data-couple-label-mobile>Ever After</p>
-            <p class="brand-subtitle" data-date-label-mobile>Wedding Planner</p>
-          </div>
+    <div class="content-shell">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" type="button" id="mobileMenuBtn" aria-label="Open navigation">Menu</button>
+        <div>
+          <p class="small-label" id="todayLabel">Today</p>
+          <h1 id="pageTitle">Dashboard</h1>
         </div>
-        <div class="mobile-actions">
-          <button class="icon-button" type="button" title="Search" aria-label="Search" data-action="focus-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </button>
-          <button class="icon-button" type="button" title="Settings" aria-label="Settings" data-action="open-settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2.06 2.06 0 0 1-2.91 2.91l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55v.17a2.06 2.06 0 0 1-4.12 0V21a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2.06 2.06 0 0 1-2.91-2.91l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H2.88a2.06 2.06 0 0 1 0-4.12h.17A1.7 1.7 0 0 0 4.6 8.33a1.7 1.7 0 0 0-.34-1.88L4.2 6.39a2.06 2.06 0 0 1 2.91-2.91l.06.06a1.7 1.7 0 0 0 1.88.34h.01a1.7 1.7 0 0 0 1-1.55v-.17a2.06 2.06 0 0 1 4.12 0v.17a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2.06 2.06 0 0 1 2.91 2.91l-.06.06a1.7 1.7 0 0 0-.34 1.88v.01a1.7 1.7 0 0 0 1.55 1h.17a2.06 2.06 0 0 1 0 4.12h-.17A1.7 1.7 0 0 0 19.4 15Z"/></svg>
-          </button>
+        <div class="topbar-actions">
+          <div class="global-search">
+            <label class="sr-only" for="globalSearch">Search all journal entries</label>
+            <input id="globalSearch" type="search" placeholder="Search everything">
+          </div>
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="Toggle dark mode">Mode</button>
         </div>
       </header>
 
-      <main class="main">
-        <section class="section active" id="dashboard" aria-labelledby="dashboard-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Dashboard</p>
-              <h1 id="dashboard-title">A softer way to plan the day.</h1>
-              <p class="section-lede" data-dashboard-lede>Track the details with calm, clarity, and just enough sparkle.</p>
+      <main>
+        <section class="tab-section active" id="dashboard" aria-labelledby="dashboardHeading">
+          <div class="hero-card">
+            <div>
+              <p class="small-label" id="dateHero">Today</p>
+              <h2 id="dashboardHeading">Welcome back, lovely.</h2>
+              <p class="hero-copy">A calm space for reflection, gratitude, goals, habits and gentle personal growth.</p>
             </div>
-            <div class="hero-panel">
-              <p class="hero-panel-title">Planning mood</p>
-              <p class="hero-panel-value" data-motivation-title>Beautifully on your way</p>
-              <small data-motivation-copy>Small steady choices become a day that feels like you.</small>
+            <div class="streak-ring" aria-label="Current streak">
+              <span id="streakCount">0</span>
+              <small>day streak</small>
             </div>
           </div>
-          <div class="dashboard-grid" data-dashboard-grid></div>
-        </section>
 
-        <section class="section" id="budget" aria-labelledby="budget-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Budget Planner</p>
-              <h1 id="budget-title">Money, made gentle.</h1>
-              <p class="section-lede">Track every booking, payment, and choice without letting the numbers take over the room.</p>
-            </div>
-            <div class="hero-panel" data-budget-hero></div>
-          </div>
-          <div class="top-controls">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input class="input" type="search" placeholder="Search expenses or vendors" data-filter="budgetSearch" aria-label="Search expenses">
-            </div>
-            <select class="select" data-filter="budgetCategory" aria-label="Filter expenses by category"></select>
-            <select class="select" data-filter="budgetStatus" aria-label="Filter expenses by paid status">
-              <option value="all">All payment states</option>
-              <option value="paid">Paid only</option>
-              <option value="unpaid">Unpaid only</option>
-            </select>
-          </div>
-          <div class="grid-3" data-budget-stats></div>
-          <div class="grid-2 mt-14">
-            <div class="card chart-card"><div class="card-body" data-budget-chart></div></div>
-            <div class="card"><div class="card-body" data-budget-by-category></div></div>
-          </div>
-          <div class="card mt-14"><div class="card-body" data-food-menu-panel></div></div>
-          <div class="cards-grid budget-grid mt-14" data-budget-list></div>
-        </section>
+          <div class="stats-grid" id="dashboardStats"></div>
 
-        <section class="section" id="guests" aria-labelledby="guests-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Guest List</p>
-              <h1 id="guests-title">The people who make it glow.</h1>
-              <p class="section-lede">RSVPs, meals, gifts, and seating notes stay tidy in cards made for quick updates.</p>
-            </div>
-            <div class="hero-panel" data-guest-hero></div>
-          </div>
-          <div class="top-controls">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input class="input" type="search" placeholder="Search guests, tags, meals" data-filter="guestSearch" aria-label="Search guests">
-            </div>
-            <select class="select" data-filter="guestRsvp" aria-label="Filter guests by RSVP">
-              <option value="all">All RSVPs</option>
-              <option value="confirmed">Confirmed</option>
-              <option value="pending">Pending</option>
-              <option value="declined">Declined</option>
-            </select>
-            <select class="select" data-filter="guestSide" aria-label="Filter guests by side">
-              <option value="all">All groups</option>
-              <option value="bride family">Bride family</option>
-              <option value="groom family">Groom family</option>
-              <option value="friends">Friends</option>
-              <option value="coworkers">Coworkers</option>
-            </select>
-          </div>
-          <div class="stats-grid" data-guest-stats></div>
-          <div class="cards-grid guest-grid" data-guest-list></div>
-        </section>
-
-        <section class="section" id="seating" aria-labelledby="seating-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Seating Planner</p>
-              <h1 id="seating-title">Every table has a little story.</h1>
-              <p class="section-lede">Drag confirmed guests into tables, balance capacity, and keep groups color-coded.</p>
-            </div>
-            <div class="hero-panel" data-seating-hero></div>
-          </div>
-          <div class="actions-row mb-14">
-            <button class="button" type="button" data-action="add-table">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              Add table
-            </button>
-            <button class="button secondary" type="button" data-action="auto-balance">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-              Auto-balance
-            </button>
-          </div>
-          <div class="seating-layout">
-            <div class="guest-pool card">
-              <div class="card-body">
-                <div class="card-title-row">
-                  <div>
-                    <h3>Unseated guests</h3>
-                    <p>Confirmed guests who still need a place.</p>
-                  </div>
-                </div>
-                <div class="guest-chip-list" data-drop-zone="unassigned" data-unassigned-list></div>
-                <p class="drop-hint">Tip: On touch screens, tap a guest chip, then tap a table.</p>
-              </div>
-            </div>
-            <div class="table-board">
-              <div class="tables-grid" data-tables-list></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section" id="timeline" aria-labelledby="timeline-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Timeline & Tasks</p>
-              <h1 id="timeline-title">A graceful countdown.</h1>
-              <p class="section-lede">Milestones, deadlines, and wedding day moments arranged so the next step is always clear.</p>
-            </div>
-            <div class="hero-panel" data-task-hero></div>
-          </div>
-          <div class="top-controls">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input class="input" type="search" placeholder="Search tasks or notes" data-filter="taskSearch" aria-label="Search tasks">
-            </div>
-            <select class="select" data-filter="taskStatus" aria-label="Filter tasks by status">
-              <option value="all">All tasks</option>
-              <option value="open">Open</option>
-              <option value="completed">Completed</option>
-            </select>
-            <select class="select" data-filter="taskPriority" aria-label="Filter tasks by priority">
-              <option value="all">All priorities</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low</option>
-            </select>
-          </div>
-          <div class="calendar-layout">
-            <div class="card month-card"><div class="card-body" data-calendar></div></div>
-            <div class="card"><div class="card-body" data-upcoming-deadlines></div></div>
-          </div>
-          <div class="cards-grid task-grid mt-14" data-task-list></div>
-        </section>
-
-        <section class="section" id="ceremony" aria-labelledby="ceremony-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Ceremony Schedule</p>
-              <h1 id="ceremony-title">The part everyone remembers.</h1>
-              <p class="section-lede">Build a ceremony flow with music, venue notes, and rehearsal details in one serene view.</p>
-            </div>
-            <div class="hero-panel" data-ceremony-hero></div>
-          </div>
-          <div class="grid-2">
-            <div class="card"><div class="card-body" data-venue-details></div></div>
-            <div class="card"><div class="card-body" data-rehearsal-details></div></div>
-          </div>
-          <div class="cards-grid mt-14" data-ceremony-list></div>
-        </section>
-
-        <section class="section" id="vendors" aria-labelledby="vendors-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Vendor Tracker</p>
-              <h1 id="vendors-title">Your creative team, clearly held.</h1>
-              <p class="section-lede">Compare options, track payments, and keep important contact details close.</p>
-            </div>
-            <div class="hero-panel" data-vendor-hero></div>
-          </div>
-          <div class="top-controls">
-            <div class="search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input class="input" type="search" placeholder="Search vendors, contacts, notes" data-filter="vendorSearch" aria-label="Search vendors">
-            </div>
-            <select class="select" data-filter="vendorCategory" aria-label="Filter vendors by category"></select>
-            <select class="select" data-filter="vendorStatus" aria-label="Filter vendors by status">
-              <option value="all">All statuses</option>
-              <option value="booked">Booked</option>
-              <option value="shortlisted">Shortlisted</option>
-              <option value="researching">Researching</option>
-            </select>
-          </div>
-          <div class="stats-grid" data-vendor-stats></div>
-          <div class="cards-grid vendor-grid" data-vendor-list></div>
-        </section>
-
-        <section class="section" id="settings" aria-labelledby="settings-title">
-          <div class="section-hero">
-            <div class="section-title-wrap">
-              <p class="eyebrow">Settings</p>
-              <h1 id="settings-title">Make it yours.</h1>
-              <p class="section-lede">Update the couple details, color mood, backups, and local data controls.</p>
-            </div>
-            <div class="hero-panel">
-              <p class="hero-panel-title">Auto-save</p>
-              <p class="hero-panel-value">Always on</p>
-              <small>Every edit is stored locally in this browser using localStorage.</small>
-            </div>
-          </div>
-          <div class="settings-panel">
-            <div class="card">
-              <div class="card-body">
-                <div class="card-title-row">
-                  <div>
-                    <h3>Wedding details</h3>
-                    <p>These power the dashboard, countdown, and planning summaries.</p>
-                  </div>
-                </div>
-                <form class="form-grid" data-settings-form>
-                  <div class="field">
-                    <label for="coupleNames">Couple names</label>
-                    <input class="input" id="coupleNames" name="coupleNames" type="text" autocomplete="off">
-                  </div>
-                  <div class="field">
-                    <label for="weddingDate">Wedding date</label>
-                    <input class="input" id="weddingDate" name="weddingDate" type="date">
-                  </div>
-                  <div class="field">
-                    <label for="budgetAmount">Total budget</label>
-                    <input class="input" id="budgetAmount" name="budgetAmount" type="number" min="0" step="100">
-                  </div>
-                  <div class="field">
-                    <label for="currency">Currency</label>
-                    <select class="select" id="currency" name="currency">
-                      <option value="GBP">GBP</option>
-                      <option value="USD">USD</option>
-                      <option value="EUR">EUR</option>
-                      <option value="CAD">CAD</option>
-                      <option value="AUD">AUD</option>
-                    </select>
-                  </div>
-                  <div class="field full">
-                    <label for="weddingVenue">Venue</label>
-                    <input class="input" id="weddingVenue" name="weddingVenue" type="text" autocomplete="off">
-                  </div>
-                </form>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-body">
-                <div class="card-title-row">
-                  <div>
-                    <h3>Theme</h3>
-                    <p>Choose the mood without losing the calm neutral palette.</p>
-                  </div>
-                </div>
-                <div class="theme-swatches" data-theme-swatches></div>
-                <div class="toggle-row mt-14">
-                  <div>
-                    <strong>Dark mode</strong>
-                    <p class="metric-caption">A candlelit version for evening planning.</p>
-                  </div>
-                  <button class="toggle" type="button" data-action="toggle-dark" aria-label="Toggle dark mode" aria-pressed="false"></button>
+          <div class="dashboard-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Quick Navigation</p>
+                  <h3>Choose your reflection space</h3>
                 </div>
               </div>
-            </div>
-            <div class="card">
-              <div class="card-body">
-                <div class="card-title-row">
-                  <div>
-                    <h3>Backup and restore</h3>
-                    <p>Export a JSON backup or import one later on this device.</p>
-                  </div>
-                </div>
-                <div class="actions-row">
-                  <button class="button" type="button" data-action="export-json">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-                    Download JSON
-                  </button>
-                  <label class="button secondary" for="importFile">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg>
-                    Upload JSON
-                  </label>
-                  <input class="sr-only" id="importFile" type="file" accept="application/json,.json" data-action="import-json">
+              <div class="quick-grid" id="quickCards"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Daily Progress</p>
+                  <h3>Today's gentle summary</h3>
                 </div>
               </div>
-            </div>
-            <div class="card">
-              <div class="card-body">
-                <div class="card-title-row">
-                  <div>
-                    <h3>Reset planner</h3>
-                    <p>Clear localStorage and start again with the calm sample plan.</p>
-                  </div>
-                </div>
-                <button class="button danger" type="button" data-action="reset-planner">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-                  Reset local planner
-                </button>
+              <div class="progress-stack" id="dailyProgress"></div>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="small-label">Statistics</p>
+                <h3>Growth at a glance</h3>
               </div>
             </div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <canvas id="entriesChart" aria-label="Journal statistics chart"></canvas>
+              </div>
+              <div class="chart-card">
+                <canvas id="habitsChart" aria-label="Habit completion chart"></canvas>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="tab-section" id="daily" aria-labelledby="dailyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Daily Journal</p>
+              <h2 id="dailyHeading">Morning clarity, evening softness.</h2>
+            </div>
+            <button class="btn secondary" type="button" id="loadTodayBtn">Load today</button>
+          </div>
+
+          <form class="journal-form panel" id="dailyForm">
+            <div class="form-grid">
+              <label>Date
+                <input type="date" name="date" id="dailyDate">
+              </label>
+            </div>
+
+            <div class="form-split">
+              <fieldset>
+                <legend>Morning Section</legend>
+                <label>Three things I am grateful for
+                  <textarea name="morningGrateful" rows="4" placeholder="Write one per line"></textarea>
+                </label>
+                <label>One thing I am looking forward to
+                  <input type="text" name="lookingForward">
+                </label>
+                <label>Top three priorities today
+                  <textarea name="priorities" rows="4" placeholder="Write one per line"></textarea>
+                </label>
+                <label>Today's intention
+                  <input type="text" name="intention">
+                </label>
+                <label>One thing I want help with today
+                  <input type="text" name="helpWith">
+                </label>
+              </fieldset>
+
+              <fieldset>
+                <legend>Evening Reflection</legend>
+                <label>Biggest achievement today
+                  <input type="text" name="achievement">
+                </label>
+                <label>Best moment today
+                  <input type="text" name="bestMoment">
+                </label>
+                <label>What I learned today
+                  <textarea name="learned" rows="3"></textarea>
+                </label>
+                <label>What could I improve tomorrow
+                  <textarea name="improve" rows="3"></textarea>
+                </label>
+                <label>Reflection notes
+                  <textarea name="reflection" rows="6"></textarea>
+                </label>
+              </fieldset>
+            </div>
+            <div class="form-footer">
+              <span id="dailySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save entry</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="tab-section" id="gratitude" aria-labelledby="gratitudeHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Gratitude</p>
+              <h2 id="gratitudeHeading">Notice what is already blooming.</h2>
+            </div>
+          </div>
+          <div class="panel">
+            <form class="inline-form" id="gratitudeForm">
+              <input type="date" name="date" aria-label="Gratitude date">
+              <input type="text" name="text" placeholder="I am grateful for..." required>
+              <button class="btn" type="submit">Add</button>
+            </form>
+            <input class="section-search" type="search" id="gratitudeSearch" placeholder="Search gratitude entries">
+            <div class="card-list" id="gratitudeList"></div>
+          </div>
+        </section>
+
+        <section class="tab-section" id="goals" aria-labelledby="goalsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Goals</p>
+              <h2 id="goalsHeading">Plan softly, move steadily.</h2>
+            </div>
+          </div>
+          <div class="goal-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Short-Term Goals</h3>
+                <button class="btn small" type="button" data-action="add-goal" data-group="short">Add goal</button>
+              </div>
+              <div class="responsive-table" id="shortGoalsTable"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading">
+                <h3>Long-Term Goals</h3>
+                <button class="btn small" type="button" data-action="add-goal" data-group="long">Add goal</button>
+              </div>
+              <div class="responsive-table" id="longGoalsTable"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-section" id="habits" aria-labelledby="habitsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Habits</p>
+              <h2 id="habitsHeading">Track the rituals that support you.</h2>
+            </div>
+          </div>
+          <div class="panel">
+            <form class="inline-form" id="habitForm">
+              <input type="text" name="name" placeholder="New habit name" required>
+              <button class="btn" type="submit">Add habit</button>
+            </form>
+            <div class="responsive-table" id="habitsTable"></div>
+          </div>
+        </section>
+
+        <section class="tab-section" id="achievements" aria-labelledby="achievementsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Achievements</p>
+              <h2 id="achievementsHeading">Document your wins.</h2>
+            </div>
+            <button class="btn" type="button" id="addAchievementBtn">Add achievement</button>
+          </div>
+          <div class="panel responsive-table" id="achievementsTable"></div>
+        </section>
+
+        <section class="tab-section" id="weekly" aria-labelledby="weeklyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Weekly Review</p>
+              <h2 id="weeklyHeading">Reflect, reset, return.</h2>
+            </div>
+          </div>
+          <form class="panel journal-form" id="weeklyForm">
+            <div class="form-grid">
+              <label>Week starting
+                <input type="date" name="weekOf">
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>What went well this week?
+                <textarea name="wentWell" rows="4"></textarea>
+              </label>
+              <label>What didn't go well?
+                <textarea name="notWell" rows="4"></textarea>
+              </label>
+              <label>What am I grateful for this week?
+                <textarea name="grateful" rows="4"></textarea>
+              </label>
+              <label>What habit improved the most?
+                <textarea name="habitImproved" rows="4"></textarea>
+              </label>
+              <label>What habit needs improvement?
+                <textarea name="habitNeedsWork" rows="4"></textarea>
+              </label>
+              <label>What is my goal for next week?
+                <textarea name="nextGoal" rows="4"></textarea>
+              </label>
+            </div>
+            <div class="form-footer">
+              <span id="weeklySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save review</button>
+            </div>
+          </form>
+          <div class="card-list" id="weeklyList"></div>
+        </section>
+
+        <section class="tab-section" id="monthly" aria-labelledby="monthlyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Monthly Review</p>
+              <h2 id="monthlyHeading">See the month with kinder eyes.</h2>
+            </div>
+          </div>
+          <form class="panel journal-form" id="monthlyForm">
+            <div class="form-grid">
+              <label>Review month
+                <input type="month" name="monthOf">
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>Biggest wins this month
+                <textarea name="wins" rows="4"></textarea>
+              </label>
+              <label>Most meaningful moments
+                <textarea name="moments" rows="4"></textarea>
+              </label>
+              <label>What challenged me this month?
+                <textarea name="challenges" rows="4"></textarea>
+              </label>
+              <label>What did I learn about myself?
+                <textarea name="lessons" rows="4"></textarea>
+              </label>
+              <label>Which goals moved forward?
+                <textarea name="goalsMoved" rows="4"></textarea>
+              </label>
+              <label>What do I want to release?
+                <textarea name="release" rows="4"></textarea>
+              </label>
+              <label>What am I grateful for this month?
+                <textarea name="grateful" rows="4"></textarea>
+              </label>
+              <label>Focus for next month
+                <textarea name="nextFocus" rows="4"></textarea>
+              </label>
+            </div>
+            <div class="form-footer">
+              <span id="monthlySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save monthly review</button>
+            </div>
+          </form>
+          <div class="card-list" id="monthlyList"></div>
+        </section>
+
+        <section class="tab-section" id="yearly" aria-labelledby="yearlyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Yearly Review</p>
+              <h2 id="yearlyHeading">Honor the year you lived.</h2>
+            </div>
+          </div>
+          <form class="panel journal-form" id="yearlyForm">
+            <div class="form-grid">
+              <label>Review year
+                <input type="number" name="yearOf" min="1900" max="2200">
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>My proudest achievements this year
+                <textarea name="achievements" rows="4"></textarea>
+              </label>
+              <label>Biggest lessons learned
+                <textarea name="lessons" rows="4"></textarea>
+              </label>
+              <label>How did I grow spiritually, emotionally or personally?
+                <textarea name="growth" rows="4"></textarea>
+              </label>
+              <label>What am I most grateful for this year?
+                <textarea name="grateful" rows="4"></textarea>
+              </label>
+              <label>What habits supported me?
+                <textarea name="supportiveHabits" rows="4"></textarea>
+              </label>
+              <label>What do I want to leave behind?
+                <textarea name="leaveBehind" rows="4"></textarea>
+              </label>
+              <label>My word/theme for next year
+                <textarea name="nextTheme" rows="4"></textarea>
+              </label>
+              <label>Top goals for next year
+                <textarea name="nextGoals" rows="4"></textarea>
+              </label>
+            </div>
+            <div class="form-footer">
+              <span id="yearlySaveStatus">Auto-saved locally</span>
+              <button class="btn" type="submit">Save yearly review</button>
+            </div>
+          </form>
+          <div class="card-list" id="yearlyList"></div>
+        </section>
+
+        <section class="tab-section" id="brain" aria-labelledby="brainHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Brain Dump</p>
+              <h2 id="brainHeading">A safe page for everything on your mind.</h2>
+            </div>
+            <button class="btn" type="button" id="newBrainEntryBtn">New entry</button>
+          </div>
+          <div class="brain-layout">
+            <aside class="panel brain-list-panel">
+              <input class="section-search" type="search" id="brainSearch" placeholder="Search brain dumps">
+              <input class="section-search" type="date" id="brainDateFilter" aria-label="Filter brain dumps by date">
+              <div class="card-list compact" id="brainList"></div>
+            </aside>
+            <section class="panel brain-editor-panel">
+              <div class="form-grid two">
+                <label>Title
+                  <input type="text" id="brainTitle" placeholder="Untitled thoughts">
+                </label>
+                <label>Tags
+                  <input type="text" id="brainTags" placeholder="mindset, ideas, faith">
+                </label>
+              </div>
+              <label>Date
+                <input type="date" id="brainDate">
+              </label>
+              <div class="editor-toolbar" aria-label="Rich text controls">
+                <button type="button" data-command="bold">Bold</button>
+                <button type="button" data-command="italic">Italic</button>
+                <button type="button" data-command="insertUnorderedList">List</button>
+              </div>
+              <div class="rich-editor" id="brainEditor" contenteditable="true" aria-label="Brain dump writing area"></div>
+              <p class="save-note" id="brainSaveStatus">Auto-saved locally</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-section" id="vision" aria-labelledby="visionHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Vision Board</p>
+              <h2 id="visionHeading">Collect the future you are growing into.</h2>
+            </div>
+            <button class="btn" type="button" id="addVisionBtn">Add card</button>
+          </div>
+          <div class="vision-grid" id="visionGrid"></div>
+        </section>
+
+        <section class="tab-section" id="wishlist" aria-labelledby="wishlistHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Wishlist</p>
+              <h2 id="wishlistHeading">Save the things you are dreaming of buying.</h2>
+            </div>
+            <button class="btn" type="button" id="addWishlistBtn">Add wish</button>
+          </div>
+          <div class="stats-grid" id="wishlistSummary"></div>
+          <div class="panel">
+            <input class="section-search" type="search" id="wishlistSearch" placeholder="Search wishlist items">
+            <div class="vision-grid" id="wishlistGrid"></div>
+          </div>
+        </section>
+
+        <section class="tab-section" id="money" aria-labelledby="moneyHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Money</p>
+              <h2 id="moneyHeading">Organise income, spending and savings.</h2>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="form-grid">
+              <label>Planning month
+                <input type="month" id="moneyMonth">
+              </label>
+            </div>
+            <div class="stats-grid finance-summary" id="moneySummary"></div>
+          </section>
+
+          <div class="money-layout">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Income</p>
+                  <h3>Money coming in</h3>
+                </div>
+              </div>
+              <form class="form-grid two" id="incomeForm">
+                <label>Source
+                  <input type="text" name="source" placeholder="Salary, side hustle, gift" required>
+                </label>
+                <label>Amount
+                  <input type="number" name="amount" min="0" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>Date
+                  <input type="date" name="date">
+                </label>
+                <label>Note
+                  <input type="text" name="note" placeholder="Optional">
+                </label>
+                <button class="btn" type="submit">Add income</button>
+              </form>
+              <div class="card-list" id="incomeList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Expenses</p>
+                  <h3>Bills, treats and essentials</h3>
+                </div>
+              </div>
+              <form class="form-grid two" id="expenseForm">
+                <label>Expense
+                  <input type="text" name="name" placeholder="Rent, skincare, groceries" required>
+                </label>
+                <label>Category
+                  <select name="category">
+                    <option>Essentials</option>
+                    <option>Self Care</option>
+                    <option>Home</option>
+                    <option>Food</option>
+                    <option>Transport</option>
+                    <option>Fun</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label>Amount
+                  <input type="number" name="amount" min="0" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>Date
+                  <input type="date" name="date">
+                </label>
+                <button class="btn" type="submit">Add expense</button>
+              </form>
+              <div class="card-list" id="expenseList"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="small-label">Savings</p>
+                  <h3>Saving pots and goals</h3>
+                </div>
+              </div>
+              <form class="form-grid two" id="savingForm">
+                <label>Saving goal
+                  <input type="text" name="goal" placeholder="Emergency fund, laptop, holiday" required>
+                </label>
+                <label>Saved this month
+                  <input type="number" name="amount" min="0" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>Target amount
+                  <input type="number" name="target" min="0" step="0.01" placeholder="Optional">
+                </label>
+                <label>Note
+                  <input type="text" name="note" placeholder="Optional">
+                </label>
+                <button class="btn" type="submit">Add saving</button>
+              </form>
+              <div class="card-list" id="savingList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-section" id="selfcare" aria-labelledby="selfCareHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Self Care</p>
+              <h2 id="selfCareHeading">Plan the little routines that make you feel cared for.</h2>
+            </div>
+          </div>
+          <section class="panel">
+            <form class="form-grid two" id="selfCareForm">
+              <label>Ritual
+                <input type="text" name="name" placeholder="Hair wash day, skincare, reset room" required>
+              </label>
+              <label>Category
+                <select name="category">
+                  <option>Beauty</option>
+                  <option>Hair</option>
+                  <option>Body</option>
+                  <option>Home</option>
+                  <option>Mind</option>
+                  <option>Faith</option>
+                  <option>Health</option>
+                </select>
+              </label>
+              <label>Repeat day
+                <select name="day">
+                  <option>Any day</option>
+                  <option>Monday</option>
+                  <option>Tuesday</option>
+                  <option>Wednesday</option>
+                  <option>Thursday</option>
+                  <option>Friday</option>
+                  <option>Saturday</option>
+                  <option>Sunday</option>
+                </select>
+              </label>
+              <label>Next date
+                <input type="date" name="date" id="selfCareDate">
+              </label>
+              <label class="span-two">Notes
+                <textarea name="notes" rows="3" placeholder="Products, steps, timing, reminders"></textarea>
+              </label>
+              <button class="btn" type="submit">Add self care</button>
+            </form>
+          </section>
+          <div class="stats-grid" id="selfCareSummary"></div>
+          <div class="selfcare-grid" id="selfCareGrid"></div>
+        </section>
+
+        <section class="tab-section" id="settings" aria-labelledby="settingsHeading">
+          <div class="section-heading">
+            <div>
+              <p class="small-label">Settings</p>
+              <h2 id="settingsHeading">Make the journal yours.</h2>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <section class="panel">
+              <h3>Profile</h3>
+              <form class="form-grid" id="settingsForm">
+                <label>Your name
+                  <input type="text" name="name" placeholder="Your name">
+                </label>
+                <label>Daily journal goal
+                  <input type="number" name="dailyGoal" min="1" max="10">
+                </label>
+              </form>
+            </section>
+            <section class="panel">
+              <h3>Data</h3>
+              <div class="button-stack">
+                <button class="btn" type="button" id="exportBtn">Export JSON</button>
+                <label class="btn secondary file-label" for="importFile">Import JSON</label>
+                <input class="sr-only" type="file" id="importFile" accept="application/json,.json">
+                <button class="btn danger" type="button" id="resetBtn">Reset journal</button>
+              </div>
+              <p class="save-note">Your entries are stored in this browser with localStorage.</p>
+            </section>
           </div>
         </section>
       </main>
     </div>
   </div>
 
-  <nav class="bottom-nav" aria-label="Mobile planner navigation" data-nav-mobile></nav>
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
 
-  <button class="fab" type="button" data-action="floating-add" aria-label="Add item">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-  </button>
-
-  <div class="modal-backdrop" data-modal-backdrop>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <dialog class="modal" id="entryModal">
+    <form method="dialog" id="modalForm">
       <div class="modal-header">
-        <div>
-          <h2 id="modal-title" data-modal-title>Add item</h2>
-          <p data-modal-description>Keep the next detail beautifully organized.</p>
-        </div>
-        <button class="mini-button" type="button" data-action="close-modal" aria-label="Close modal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+        <h3 id="modalTitle">Add item</h3>
+        <button class="icon-btn" type="button" id="closeModalBtn" aria-label="Close">Close</button>
       </div>
-      <form data-modal-form>
-        <div class="modal-content" data-modal-content></div>
-        <div class="modal-footer">
-          <button class="button secondary" type="button" data-action="close-modal">Cancel</button>
-          <button class="button" type="submit" data-modal-submit>Save</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" data-onboarding-backdrop>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-      <div class="modal-header">
-        <div>
-          <h2 id="onboarding-title">Welcome to your calm planning suite</h2>
-          <p>A few details will personalize the countdown, budget, and dashboard.</p>
-        </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn secondary" type="button" id="cancelModalBtn">Cancel</button>
+        <button class="btn" type="submit">Save</button>
       </div>
-      <form data-onboarding-form>
-        <div class="modal-content">
-          <div class="onboarding-illustration" aria-hidden="true"></div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="onboardCouple">Couple names</label>
-              <input class="input" id="onboardCouple" name="coupleNames" type="text" placeholder="Maya & Elliot" autocomplete="off">
-            </div>
-            <div class="field">
-              <label for="onboardDate">Wedding date</label>
-              <input class="input" id="onboardDate" name="weddingDate" type="date">
-            </div>
-            <div class="field">
-              <label for="onboardBudget">Budget</label>
-              <input class="input" id="onboardBudget" name="budgetAmount" type="number" min="0" step="100" placeholder="28000">
-            </div>
-            <div class="field">
-              <label for="onboardCurrency">Currency</label>
-              <select class="select" id="onboardCurrency" name="currency">
-                <option value="GBP">GBP</option>
-                <option value="USD">USD</option>
-                <option value="EUR">EUR</option>
-                <option value="CAD">CAD</option>
-                <option value="AUD">AUD</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="onboardVenue">Venue</label>
-              <input class="input" id="onboardVenue" name="weddingVenue" type="text" placeholder="Rosewood Garden House" autocomplete="off">
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button class="button secondary" type="button" data-action="skip-onboarding">Explore sample planner</button>
-          <button class="button" type="submit">Begin planning</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
-
-  <script>
-    (() => {
-      "use strict";
-
-      const STORAGE_KEY = "everAfterPlanner.v1";
-      const TYPE_COLORS = {
-        "bride family": "var(--rose)",
-        "groom family": "var(--sage)",
-        friends: "var(--gold)",
-        coworkers: "#8b99a0"
-      };
-
-      const NAV_ITEMS = [
-        { id: "dashboard", label: "Home", icon: "home" },
-        { id: "budget", label: "Budget", icon: "wallet" },
-        { id: "guests", label: "Guests", icon: "users" },
-        { id: "seating", label: "Seating", icon: "chairs" },
-        { id: "timeline", label: "Tasks", icon: "checklist" },
-        { id: "ceremony", label: "Ceremony", icon: "sparkles" },
-        { id: "vendors", label: "Vendors", icon: "briefcase" },
-        { id: "settings", label: "Settings", icon: "settings" }
-      ];
-
-      const CATEGORIES = ["Venue", "Catering", "Photography", "Florals", "Attire", "Music", "Decor", "Beauty", "Stationery", "Transport", "Other"];
-      const VENDOR_CATEGORIES = ["Venue", "Catering", "Photography", "Florals", "Music", "Beauty", "Attire", "Decor", "Stationery", "Transport", "Planning", "Other"];
-      const FOOD_CATEGORIES = ["Canapes", "Starter", "Main", "Dessert", "Drinks", "Late night", "Kids", "Other"];
-      const MENU_TYPES = ["Cocktail hour", "Wedding breakfast", "Reception", "Bar", "Kids menu", "After party"];
-      const THEME_STYLES = [
-        { id: "classic", label: "Classic", colors: ["#fffaf2", "#ead8b7", "#d8a4a5", "#a7b59c"] },
-        { id: "rose", label: "Dusty Rose", colors: ["#fff8f5", "#fae3ea", "#d18d9f", "#98b4a1"] },
-        { id: "sage", label: "Garden Sage", colors: ["#fbfaf2", "#e0eadb", "#8fa985", "#aa965c"] },
-        { id: "gold", label: "Muted Gold", colors: ["#fff9ee", "#f2dfb8", "#c0943f", "#aab08a"] }
-      ];
-
-      const ICONS = {
-        home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>',
-        wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 7h16v13H4z"/><path d="M16 7V5H4v2"/><path d="M16 13h4"/></svg>',
-        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-        chairs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 12h10"/><path d="M7 12v8"/><path d="M17 12v8"/><path d="M6 20h12"/><path d="M8 12V5a4 4 0 0 1 8 0v7"/></svg>',
-        checklist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m9 11 2 2 4-4"/><path d="m9 18 2 2 4-4"/><path d="M4 6h.01"/><path d="M4 13h.01"/><path d="M4 20h.01"/></svg>',
-        sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 3 10.4 8.4 5 10l5.4 1.6L12 17l1.6-5.4L19 10l-5.4-1.6Z"/><path d="M19 15l-.8 2.2L16 18l2.2.8L19 21l.8-2.2L22 18l-2.2-.8Z"/></svg>',
-        briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 6V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"/><path d="M3 7h18v13H3z"/><path d="M3 12h18"/><path d="M10 12v2h4v-2"/></svg>',
-        settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2.06 2.06 0 0 1-2.91 2.91l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55v.17a2.06 2.06 0 0 1-4.12 0V21a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2.06 2.06 0 0 1-2.91-2.91l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H2.88a2.06 2.06 0 0 1 0-4.12h.17A1.7 1.7 0 0 0 4.6 8.33a1.7 1.7 0 0 0-.34-1.88L4.2 6.39a2.06 2.06 0 0 1 2.91-2.91l.06.06a1.7 1.7 0 0 0 1.88.34h.01a1.7 1.7 0 0 0 1-1.55v-.17a2.06 2.06 0 0 1 4.12 0v.17a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2.06 2.06 0 0 1 2.91 2.91l-.06.06a1.7 1.7 0 0 0-.34 1.88v.01a1.7 1.7 0 0 0 1.55 1h.17a2.06 2.06 0 0 1 0 4.12h-.17A1.7 1.7 0 0 0 19.4 15Z"/></svg>',
-        plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-        edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
-        trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
-        check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>',
-        calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 2v4M16 2v4"/><path d="M3 9h18"/><path d="M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z"/></svg>'
-      };
-
-      const qs = (selector, root = document) => root.querySelector(selector);
-      const qsa = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-      const uid = (prefix) => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
-      const todayISO = () => new Date().toISOString().slice(0, 10);
-      const addDaysISO = (days) => {
-        const date = new Date();
-        date.setDate(date.getDate() + days);
-        return date.toISOString().slice(0, 10);
-      };
-      const clamp = (num, min, max) => Math.min(max, Math.max(min, num));
-      const sum = (items, getValue) => items.reduce((total, item) => total + Number(getValue(item) || 0), 0);
-      const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-
-      let state = loadState();
-      let activeSection = "dashboard";
-      let filters = {
-        budgetSearch: "",
-        budgetCategory: "all",
-        budgetStatus: "all",
-        guestSearch: "",
-        guestRsvp: "all",
-        guestSide: "all",
-        taskSearch: "",
-        taskStatus: "all",
-        taskPriority: "all",
-        menuCategory: "all",
-        vendorSearch: "",
-        vendorCategory: "all",
-        vendorStatus: "all"
-      };
-      let modalContext = null;
-      let toastTimer = null;
-      let selectedGuestForSeating = null;
-
-      function defaultState() {
-        const weddingDate = addDaysISO(214);
-        return {
-          version: 1,
-          createdAt: new Date().toISOString(),
-          onboardingComplete: false,
-          settings: {
-            coupleNames: "Maya & Elliot",
-            weddingDate,
-            budgetAmount: 28000,
-            currency: "GBP",
-            weddingVenue: "Rosewood Garden House",
-            darkMode: false,
-            themeStyle: "classic"
-          },
-          expenses: [
-            { id: uid("exp"), title: "Garden House deposit", category: "Venue", amount: 6500, vendorId: "ven_venue", paid: true, dueDate: addDaysISO(-25), notes: "Deposit received, final invoice due 30 days before." },
-            { id: uid("exp"), title: "Seasonal dinner tasting", category: "Catering", amount: 4200, vendorId: "ven_cater", paid: false, dueDate: addDaysISO(22), notes: "Vegetarian options confirmed." },
-            { id: uid("exp"), title: "Fine art photography", category: "Photography", amount: 3200, vendorId: "ven_photo", paid: true, dueDate: addDaysISO(-5), notes: "Second shooter included." },
-            { id: uid("exp"), title: "Ceremony florals", category: "Florals", amount: 1800, vendorId: "ven_floral", paid: false, dueDate: addDaysISO(48), notes: "Sage greenery, ivory roses, dusty rose accents." },
-            { id: uid("exp"), title: "String trio", category: "Music", amount: 950, vendorId: "ven_music", paid: false, dueDate: addDaysISO(75), notes: "Ceremony and drinks reception." }
-          ],
-          menuItems: [
-            { id: uid("menu"), title: "Garden herb tartlets", category: "Canapes", menu: "Cocktail hour", costPerGuest: 7, guestCount: 64, vendorId: "ven_cater", notes: "Vegetarian, served warm after ceremony." },
-            { id: uid("menu"), title: "Lemon thyme chicken", category: "Main", menu: "Wedding breakfast", costPerGuest: 44, guestCount: 50, vendorId: "ven_cater", notes: "Primary main with seasonal greens." },
-            { id: uid("menu"), title: "Roasted squash risotto", category: "Main", menu: "Wedding breakfast", costPerGuest: 38, guestCount: 14, vendorId: "ven_cater", notes: "Vegetarian and vegan-friendly version available." },
-            { id: uid("menu"), title: "Rose and pistachio dessert trio", category: "Dessert", menu: "Reception", costPerGuest: 12, guestCount: 64, vendorId: "ven_cater", notes: "Pair with champagne toast." }
-          ],
-          guests: [
-            { id: "guest_ava", name: "Ava Bennett", rsvp: "confirmed", meal: "Vegetarian", relationship: "Sister", side: "bride family", gift: "Received", tableId: "table_one", notes: "Toast during reception." },
-            { id: "guest_noah", name: "Noah Carter", rsvp: "confirmed", meal: "Chicken", relationship: "Brother", side: "groom family", gift: "Pending", tableId: "table_one", notes: "Needs aisle seat." },
-            { id: "guest_lena", name: "Lena Shah", rsvp: "confirmed", meal: "Vegan", relationship: "Friend", side: "friends", gift: "Received", tableId: "table_two", notes: "Travelling from Bristol." },
-            { id: "guest_omar", name: "Omar Rahman", rsvp: "confirmed", meal: "Fish", relationship: "Friend", side: "friends", gift: "Pending", tableId: "table_two", notes: "Knows Lena and Priya." },
-            { id: "guest_priya", name: "Priya Nair", rsvp: "pending", meal: "Vegetarian", relationship: "Coworker", side: "coworkers", gift: "N/A", tableId: "", notes: "Follow up next week." },
-            { id: "guest_henry", name: "Henry Walsh", rsvp: "declined", meal: "Chicken", relationship: "Uncle", side: "groom family", gift: "Sent", tableId: "", notes: "Sent kind note." },
-            { id: "guest_sofia", name: "Sofia Marin", rsvp: "confirmed", meal: "Gluten-free", relationship: "Friend", side: "friends", gift: "Pending", tableId: "", notes: "Seat with college friends." },
-            { id: "guest_mira", name: "Mira Patel", rsvp: "confirmed", meal: "Lamb", relationship: "Cousin", side: "bride family", gift: "Pending", tableId: "", notes: "Plus-one confirmed." }
-          ],
-          tables: [
-            { id: "table_one", name: "Rose Table", capacity: 8 },
-            { id: "table_two", name: "Sage Table", capacity: 8 },
-            { id: "table_three", name: "Champagne Table", capacity: 8 }
-          ],
-          tasks: [
-            { id: uid("task"), title: "Confirm final menu", dueDate: addDaysISO(14), priority: "high", completed: false, notes: "Ask caterer about late-night bites.", type: "milestone" },
-            { id: uid("task"), title: "Send invitation reminders", dueDate: addDaysISO(7), priority: "medium", completed: false, notes: "Gentle RSVP nudge for pending guests.", type: "checklist" },
-            { id: uid("task"), title: "Book hair trial", dueDate: addDaysISO(28), priority: "medium", completed: false, notes: "Bring veil and earrings.", type: "checklist" },
-            { id: uid("task"), title: "Choose first dance song", dueDate: addDaysISO(45), priority: "low", completed: true, notes: "Shortlist shared with band.", type: "milestone" },
-            { id: uid("task"), title: "Finalize ceremony readings", dueDate: addDaysISO(32), priority: "high", completed: false, notes: "Ask Ava and Noah.", type: "ceremony" }
-          ],
-          ceremony: {
-            venue: "Rosewood Garden House",
-            address: "14 Meadow Lane, Bath",
-            officiant: "Amelia Hart",
-            rehearsalDate: addDaysISO(210),
-            rehearsalNotes: "Walk through processional twice. Bring printed readings and music cues.",
-            notes: "Outdoor ceremony if weather holds; indoor conservatory backup approved.",
-            schedule: [
-              { id: uid("cer"), time: "13:30", title: "Guests arrive", music: "Soft string prelude", notes: "Ushers offer order of service." },
-              { id: uid("cer"), time: "14:00", title: "Processional", music: "Canon in D", notes: "Grandparents, parents, wedding party, couple." },
-              { id: uid("cer"), time: "14:12", title: "Welcome and readings", music: "", notes: "Two readings, keep microphone ready." },
-              { id: uid("cer"), time: "14:28", title: "Vows and rings", music: "Instrumental swell", notes: "Ring box with best man." },
-              { id: uid("cer"), time: "14:42", title: "Recessional", music: "You Are the Best Thing", notes: "Confetti line starts at garden arch." }
-            ]
-          },
-          vendors: [
-            { id: "ven_venue", name: "Rosewood Garden House", category: "Venue", contact: "Elise Morgan", phone: "+44 7700 900101", email: "events@rosewood.example", status: "booked", quoted: 12000, paid: 6500, rating: 5, notes: "Beautiful conservatory backup. Confirm linen colors in June." },
-            { id: "ven_cater", name: "Salt & Bloom", category: "Catering", contact: "Jon Bell", phone: "+44 7700 900202", email: "hello@saltbloom.example", status: "booked", quoted: 7800, paid: 1000, rating: 4, notes: "Seasonal menu. Waiting on final dessert quote." },
-            { id: "ven_photo", name: "Luna Fine Art", category: "Photography", contact: "Clara West", phone: "+44 7700 900303", email: "clara@lunafineart.example", status: "booked", quoted: 3200, paid: 3200, rating: 5, notes: "Engagement shoot delivered. Timeline call in August." },
-            { id: "ven_floral", name: "Moss & Petal", category: "Florals", contact: "Iris Cole", phone: "+44 7700 900404", email: "studio@moss-petal.example", status: "shortlisted", quoted: 3400, paid: 0, rating: 4, notes: "Compare against Wild Stem for arch installation." },
-            { id: "ven_music", name: "Velvet Strings", category: "Music", contact: "Nico Hall", phone: "+44 7700 900505", email: "bookings@velvetstrings.example", status: "researching", quoted: 950, paid: 0, rating: 3, notes: "Need confirmation on outdoor amplification." }
-          ]
-        };
-      }
-
-      function loadState() {
-        try {
-          const stored = localStorage.getItem(STORAGE_KEY);
-          if (!stored) return defaultState();
-          return normalizeState(JSON.parse(stored));
-        } catch (error) {
-          console.warn("Could not load planner state", error);
-          return defaultState();
-        }
-      }
-
-      function normalizeState(data) {
-        const base = defaultState();
-        const merged = {
-          ...base,
-          ...data,
-          settings: { ...base.settings, ...(data.settings || {}) },
-          ceremony: { ...base.ceremony, ...(data.ceremony || {}), schedule: Array.isArray(data.ceremony?.schedule) ? data.ceremony.schedule : base.ceremony.schedule }
-        };
-        ["expenses", "menuItems", "guests", "tables", "tasks", "vendors"].forEach((key) => {
-          if (!Array.isArray(merged[key])) merged[key] = base[key];
-        });
-        return merged;
-      }
-
-      function saveState(showSaved = false) {
-        state.version = 1;
-        state.updatedAt = new Date().toISOString();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        if (showSaved) showToast("Saved locally");
-      }
-
-      function formatCurrency(value) {
-        const currency = state.settings.currency || "GBP";
-        return new Intl.NumberFormat(undefined, {
-          style: "currency",
-          currency,
-          maximumFractionDigits: 0
-        }).format(Number(value || 0));
-      }
-
-      function formatDate(value, options = { month: "short", day: "numeric", year: "numeric" }) {
-        if (!value) return "No date";
-        const date = new Date(`${value}T12:00:00`);
-        if (Number.isNaN(date.getTime())) return "No date";
-        return new Intl.DateTimeFormat(undefined, options).format(date);
-      }
-
-      function daysUntil(value) {
-        if (!value) return null;
-        const target = new Date(`${value}T00:00:00`);
-        const now = new Date();
-        target.setHours(0, 0, 0, 0);
-        now.setHours(0, 0, 0, 0);
-        return Math.ceil((target - now) / 86400000);
-      }
-
-      function init() {
-        applyTheme();
-        renderNav();
-        hydrateFilters();
-        bindGlobalEvents();
-        renderAll();
-        if (!state.onboardingComplete) openOnboarding();
-      }
-
-      function renderNav() {
-        const html = NAV_ITEMS.map((item) => `
-          <button class="nav-button ${item.id === activeSection ? "active" : ""}" type="button" data-section-target="${item.id}" aria-label="${item.label}">
-            ${ICONS[item.icon]}
-            <span>${item.label}</span>
-          </button>
-        `).join("");
-        qs("[data-nav-desktop]").innerHTML = html;
-        qs("[data-nav-mobile]").innerHTML = html;
-      }
-
-      function bindGlobalEvents() {
-        document.addEventListener("click", (event) => {
-          const navButton = event.target.closest("[data-section-target]");
-          if (navButton) {
-            switchSection(navButton.dataset.sectionTarget);
-            return;
-          }
-
-          const actionTarget = event.target.closest("[data-action]");
-          if (!actionTarget) return;
-          const action = actionTarget.dataset.action;
-
-          if (action === "floating-add") openCreateForSection();
-          if (action === "open-settings") switchSection("settings");
-          if (action === "focus-search") focusCurrentSearch();
-          if (action === "close-modal") closeModal();
-          if (action === "skip-onboarding") completeOnboarding();
-          if (action === "toggle-dark") toggleDarkMode();
-          if (action === "export-json") exportJSON();
-          if (action === "reset-planner") resetPlanner();
-          if (action === "add-menu-item") openEdit("menuItem", null);
-          if (action === "add-table") addTable();
-          if (action === "auto-balance") autoBalanceTables();
-          if (action === "theme-style") setThemeStyle(actionTarget.dataset.themeStyle);
-          if (action === "edit-item") openEdit(actionTarget.dataset.type, actionTarget.dataset.id);
-          if (action === "delete-item") deleteItem(actionTarget.dataset.type, actionTarget.dataset.id);
-          if (action === "toggle-task") toggleTask(actionTarget.dataset.id);
-          if (action === "remove-table") removeTable(actionTarget.dataset.id);
-        });
-
-        document.addEventListener("input", (event) => {
-          const filterKey = event.target.dataset.filter;
-          if (filterKey) {
-            filters[filterKey] = event.target.value;
-            renderCurrentSection();
-          }
-
-          if (event.target.closest("[data-settings-form]")) {
-            updateSettingsFromForm();
-          }
-        });
-
-        document.addEventListener("change", (event) => {
-          if (event.target.dataset.action === "import-json") {
-            importJSON(event.target.files[0]);
-            event.target.value = "";
-          }
-          if (event.target.closest("[data-settings-form]")) {
-            updateSettingsFromForm();
-          }
-        });
-
-        qs("[data-modal-form]").addEventListener("submit", submitModal);
-        qs("[data-onboarding-form]").addEventListener("submit", submitOnboarding);
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") closeModal();
-        });
-      }
-
-      function hydrateFilters() {
-        qs('[data-filter="budgetCategory"]').innerHTML = `<option value="all">All categories</option>${CATEGORIES.map((cat) => `<option value="${cat}">${cat}</option>`).join("")}`;
-        qs('[data-filter="vendorCategory"]').innerHTML = `<option value="all">All categories</option>${VENDOR_CATEGORIES.map((cat) => `<option value="${cat}">${cat}</option>`).join("")}`;
-      }
-
-      function switchSection(id) {
-        activeSection = id;
-        qsa(".section").forEach((section) => section.classList.toggle("active", section.id === id));
-        qsa("[data-section-target]").forEach((button) => button.classList.toggle("active", button.dataset.sectionTarget === id));
-        renderCurrentSection();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function renderCurrentSection() {
-        const renderers = {
-          dashboard: renderDashboard,
-          budget: renderBudget,
-          guests: renderGuests,
-          seating: renderSeating,
-          timeline: renderTimeline,
-          ceremony: renderCeremony,
-          vendors: renderVendors,
-          settings: renderSettings
-        };
-        renderSharedChrome();
-        renderers[activeSection]?.();
-      }
-
-      function renderAll() {
-        renderSharedChrome();
-        renderDashboard();
-        renderBudget();
-        renderGuests();
-        renderSeating();
-        renderTimeline();
-        renderCeremony();
-        renderVendors();
-        renderSettings();
-      }
-
-      function renderSharedChrome() {
-        const names = state.settings.coupleNames || "Ever After";
-        const dateLabel = state.settings.weddingDate ? formatDate(state.settings.weddingDate, { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "Wedding Planner";
-        qsa("[data-couple-label], [data-couple-label-mobile]").forEach((el) => el.textContent = names);
-        qsa("[data-date-label], [data-date-label-mobile]").forEach((el) => el.textContent = dateLabel);
-
-        const days = daysUntil(state.settings.weddingDate);
-        qs("[data-mini-countdown]").textContent = days === null ? "Set your wedding date" : days > 0 ? `${days} days to go` : days === 0 ? "Today is the day" : `${Math.abs(days)} days married`;
-        const spent = sum(state.expenses, (expense) => expense.amount);
-        qs("[data-mini-budget]").textContent = `${formatCurrency(spent)} planned of ${formatCurrency(state.settings.budgetAmount)}`;
-      }
-
-      function renderDashboard() {
-        const days = daysUntil(state.settings.weddingDate);
-        const budget = Number(state.settings.budgetAmount || 0);
-        const spent = sum(state.expenses, (expense) => expense.amount);
-        const paid = sum(state.expenses.filter((expense) => expense.paid), (expense) => expense.amount);
-        const confirmed = state.guests.filter((guest) => guest.rsvp === "confirmed").length;
-        const pending = state.guests.filter((guest) => guest.rsvp === "pending").length;
-        const completedTasks = state.tasks.filter((task) => task.completed).length;
-        const bookedVendors = state.vendors.filter((vendor) => vendor.status === "booked").length;
-        const readiness = calculateReadiness();
-        const upcomingTasks = getUpcomingTasks(4);
-        const recentVendors = state.vendors.slice().sort((a, b) => b.status.localeCompare(a.status)).slice(0, 3);
-        const budgetPct = budget ? clamp((spent / budget) * 100, 0, 160) : 0;
-        const guestPct = state.guests.length ? Math.round((confirmed / state.guests.length) * 100) : 0;
-
-        const messages = [
-          "A beautiful day is assembled one thoughtful choice at a time.",
-          "You are closer than it feels. Breathe, choose, save, repeat.",
-          "Let the plan support the celebration, not steal its softness.",
-          "The details are finding their places."
-        ];
-        const message = messages[Math.abs(new Date().getDate()) % messages.length];
-        qs("[data-motivation-title]").textContent = readiness > 78 ? "Beautifully on your way" : readiness > 46 ? "The shape is coming together" : "Start with one gentle decision";
-        qs("[data-motivation-copy]").textContent = message;
-        qs("[data-dashboard-lede]").textContent = `${state.settings.coupleNames} are planning for ${state.settings.weddingVenue || "a day that feels like home"}.`;
-
-        qs("[data-dashboard-grid]").innerHTML = `
-          <div class="card countdown-card">
-            <div class="card-body countdown-content">
-              <div>
-                <p class="countdown-label">${days === 0 ? "Wedding day" : days && days < 0 ? "Married for" : "Wedding countdown"}</p>
-                <p class="countdown-number">${days === null ? "--" : Math.abs(days)}</p>
-                <p class="metric-caption">${days === null ? "Add a date in settings." : days === 0 ? "Today is the day." : days < 0 ? "days of memories and counting." : `days until ${formatDate(state.settings.weddingDate)}.`}</p>
-              </div>
-              <div class="quote">${escapeHTML(message)}</div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-body">
-              <div class="ring-wrap">
-                ${progressRingHTML(readiness)}
-                <div>
-                  <p class="metric-label">Readiness score</p>
-                  <p class="metric-caption">Based on booked vendors, confirmed guests, paid expenses, and completed tasks.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-body metric">
-              <span class="metric-label">Budget planned</span>
-              <p class="metric-value">${formatCurrency(spent)}</p>
-              ${meterHTML(clamp(budgetPct, 0, 100), budgetPct > 100)}
-              <p class="metric-caption">${budgetPct > 100 ? `${formatCurrency(spent - budget)} over budget` : `${formatCurrency(Math.max(0, budget - spent))} remaining`}.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-body metric">
-              <span class="metric-label">Guests confirmed</span>
-              <p class="metric-value">${confirmed}/${state.guests.length}</p>
-              ${meterHTML(guestPct)}
-              <p class="metric-caption">${pending} RSVP${pending === 1 ? "" : "s"} still pending.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-body metric">
-              <span class="metric-label">Paid so far</span>
-              <p class="metric-value">${formatCurrency(paid)}</p>
-              <p class="metric-caption">${state.expenses.filter((expense) => !expense.paid).length} unpaid expense${state.expenses.filter((expense) => !expense.paid).length === 1 ? "" : "s"} still open.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-body metric">
-              <span class="metric-label">Vendor team</span>
-              <p class="metric-value">${bookedVendors}/${state.vendors.length}</p>
-              <p class="metric-caption">Booked vendors out of all tracked options.</p>
-            </div>
-          </div>
-          <div class="card wide-card">
-            <div class="card-body">
-              <div class="grid-2">
-                <div>
-                  <div class="card-title-row">
-                    <div>
-                      <h3>Upcoming tasks</h3>
-                      <p>${completedTasks} completed so far.</p>
-                    </div>
-                  </div>
-                  <div class="list-stack">
-                    ${upcomingTasks.length ? upcomingTasks.map(taskCompactHTML).join("") : emptyStateHTML("A clear horizon", "Add a task when the next decision appears.")}
-                  </div>
-                </div>
-                <div>
-                  <div class="card-title-row">
-                    <div>
-                      <h3>Recent vendor updates</h3>
-                      <p>Quick glance at your creative team.</p>
-                    </div>
-                  </div>
-                  <div class="list-stack">
-                    ${recentVendors.length ? recentVendors.map(vendorCompactHTML).join("") : emptyStateHTML("No vendors yet", "Add vendors you are considering or have booked.")}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      function renderBudget() {
-        const budget = Number(state.settings.budgetAmount || 0);
-        const filtered = state.expenses.filter((expense) => {
-          const text = `${expense.title} ${expense.category} ${vendorName(expense.vendorId)} ${expense.notes}`.toLowerCase();
-          const matchesSearch = text.includes(filters.budgetSearch.toLowerCase());
-          const matchesCategory = filters.budgetCategory === "all" || expense.category === filters.budgetCategory;
-          const matchesStatus = filters.budgetStatus === "all" || (filters.budgetStatus === "paid" ? expense.paid : !expense.paid);
-          return matchesSearch && matchesCategory && matchesStatus;
-        });
-        const spent = sum(state.expenses, (expense) => expense.amount);
-        const paid = sum(state.expenses.filter((expense) => expense.paid), (expense) => expense.amount);
-        const remaining = budget - spent;
-        const budgetPct = budget ? clamp((spent / budget) * 100, 0, 160) : 0;
-        const unpaid = spent - paid;
-        const menuTotal = sum(state.menuItems, menuItemTotal);
-
-        qs("[data-budget-hero]").innerHTML = `
-          <p class="hero-panel-title">Budget health</p>
-          <p class="hero-panel-value">${remaining >= 0 ? `${formatCurrency(remaining)} left` : `${formatCurrency(Math.abs(remaining))} over`}</p>
-          <small>${Math.round(budgetPct)}% of your ${formatCurrency(budget)} budget is currently planned. Food estimate: ${formatCurrency(menuTotal)}.</small>
-        `;
-
-        qs("[data-budget-stats]").innerHTML = [
-          metricCard("Total budget", formatCurrency(budget), `${state.expenses.length} expense cards tracked.`),
-          metricCard("Planned spend", formatCurrency(spent), remaining < 0 ? "Over-budget warning is active." : "Within your current budget."),
-          metricCard("Paid", formatCurrency(paid), `${formatCurrency(unpaid)} still unpaid.`),
-          metricCard("Food estimate", formatCurrency(menuTotal), `${state.menuItems.length} menu item${state.menuItems.length === 1 ? "" : "s"} costed.`)
-        ].join("");
-
-        qs("[data-budget-chart]").innerHTML = budgetChartHTML();
-        qs("[data-budget-by-category]").innerHTML = categoryBreakdownHTML();
-        qs("[data-food-menu-panel]").innerHTML = foodMenuPanelHTML();
-        qs("[data-budget-list]").innerHTML = filtered.length ? filtered.map(expenseCardHTML).join("") : emptyStateHTML("No expenses found", "Try another filter or add a new wedding expense.");
-        drawBudgetPie();
-      }
-
-      function budgetChartHTML() {
-        const totals = categoryTotals(state.expenses, "category", "amount").filter((item) => item.total > 0);
-        return `
-          <div class="card-title-row">
-            <div>
-              <h3>Spend by category</h3>
-              <p>A soft pie view of where the budget is going.</p>
-            </div>
-          </div>
-          <div class="pie-wrap">
-            <canvas class="pie-canvas" data-pie-canvas width="260" height="260" aria-label="Budget pie chart"></canvas>
-            <div class="legend">
-              ${totals.length ? totals.slice(0, 6).map((item, index) => `
-                <div class="legend-row">
-                  <span class="dot legend-color-${index % 6}"></span>
-                  <span>${escapeHTML(item.label)}</span>
-                  <strong>${formatCurrency(item.total)}</strong>
-                </div>
-              `).join("") : `<p class="metric-caption">Add expenses to create the chart.</p>`}
-            </div>
-          </div>
-        `;
-      }
-
-      function categoryBreakdownHTML() {
-        const totals = categoryTotals(state.expenses, "category", "amount");
-        const grand = sum(totals, (item) => item.total) || 1;
-        return `
-          <div class="card-title-row">
-            <div>
-              <h3>Category progress</h3>
-              <p>Each category as a share of planned spend.</p>
-            </div>
-          </div>
-          <div class="list-stack">
-            ${totals.length ? totals.map((item) => `
-              <div class="compact-item">
-                <div class="item-fill">
-                  <strong>${escapeHTML(item.label)}</strong>
-                  ${meterHTML(clamp((item.total / grand) * 100, 0, 100))}
-                </div>
-                <span class="pill">${formatCurrency(item.total)}</span>
-              </div>
-            `).join("") : emptyStateHTML("No categories yet", "Your expenses will gather here.")}
-          </div>
-        `;
-      }
-
-      function expenseCardHTML(expense) {
-        const vendor = vendorName(expense.vendorId);
-        return `
-          <article class="card expense-card">
-            <div class="card-body expense-card">
-              <div class="card-title-row">
-                <div>
-                  <h3>${escapeHTML(expense.title)}</h3>
-                  <p>${escapeHTML(vendor || "No linked vendor")}</p>
-                </div>
-                <span class="status-pill ${expense.paid ? "success" : "warning"}">${expense.paid ? "Paid" : "Unpaid"}</span>
-              </div>
-              <div class="money-row">
-                <span class="money">${formatCurrency(expense.amount)}</span>
-                <span class="tag">${escapeHTML(expense.category)}</span>
-              </div>
-              <div class="item-meta">
-                <span class="pill">${ICONS.calendar}${formatDate(expense.dueDate, { month: "short", day: "numeric" })}</span>
-                ${expense.notes ? `<span class="pill">${escapeHTML(expense.notes.slice(0, 42))}${expense.notes.length > 42 ? "..." : ""}</span>` : ""}
-              </div>
-              <div class="actions-row">
-                <button class="mini-button" type="button" title="Edit expense" aria-label="Edit expense" data-action="edit-item" data-type="expense" data-id="${expense.id}">${ICONS.edit}</button>
-                <button class="mini-button" type="button" title="Delete expense" aria-label="Delete expense" data-action="delete-item" data-type="expense" data-id="${expense.id}">${ICONS.trash}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function foodMenuPanelHTML() {
-        const filtered = state.menuItems.filter((item) => filters.menuCategory === "all" || item.category === filters.menuCategory);
-        const menuTotal = sum(state.menuItems, menuItemTotal);
-        const averagePerGuest = state.menuItems.length ? sum(state.menuItems, (item) => Number(item.costPerGuest || 0)) / state.menuItems.length : 0;
-        const maxGuestCount = Math.max(0, ...state.menuItems.map((item) => Number(item.guestCount || 0)));
-        return `
-          <div class="card-title-row">
-            <div>
-              <h3>Food & menus</h3>
-              <p>Categories, menu choices, and per-guest costs.</p>
-            </div>
-          </div>
-          <div class="food-menu-toolbar">
-            <select class="select" data-filter="menuCategory" aria-label="Filter menu items by food category">
-              <option value="all" ${filters.menuCategory === "all" ? "selected" : ""}>All food categories</option>
-              ${FOOD_CATEGORIES.map((category) => `<option value="${category}" ${filters.menuCategory === category ? "selected" : ""}>${category}</option>`).join("")}
-            </select>
-            <button class="button soft" type="button" data-action="add-menu-item">
-              ${ICONS.plus}
-              Add menu item
-            </button>
-          </div>
-          <div class="food-cost-row mb-14">
-            <div class="food-cost-box"><strong>${formatCurrency(menuTotal)}</strong><span>Menu estimate</span></div>
-            <div class="food-cost-box"><strong>${formatCurrency(averagePerGuest)}</strong><span>Average item</span></div>
-            <div class="food-cost-box"><strong>${maxGuestCount}</strong><span>Largest count</span></div>
-          </div>
-          <div class="cards-grid food-grid">
-            ${filtered.length ? filtered.map(foodCardHTML).join("") : emptyStateHTML("No menu items found", "Add food categories, menu choices, and costs.")}
-          </div>
-        `;
-      }
-
-      function foodCardHTML(item) {
-        const total = menuItemTotal(item);
-        const vendor = vendorName(item.vendorId);
-        return `
-          <article class="card food-card">
-            <div class="card-body food-card">
-              <div class="card-title-row">
-                <div>
-                  <h3>${escapeHTML(item.title)}</h3>
-                  <p>${escapeHTML(item.menu || "Menu")} ${vendor ? `- ${escapeHTML(vendor)}` : ""}</p>
-                </div>
-                <span class="tag">${escapeHTML(item.category)}</span>
-              </div>
-              <div class="money-row">
-                <span class="money">${formatCurrency(total)}</span>
-                <span class="status-pill success">${formatCurrency(item.costPerGuest)} pp</span>
-              </div>
-              <div class="food-cost-row">
-                <div class="food-cost-box"><strong>${Number(item.guestCount || 0)}</strong><span>Guests</span></div>
-                <div class="food-cost-box"><strong>${formatCurrency(item.costPerGuest)}</strong><span>Each</span></div>
-                <div class="food-cost-box"><strong>${formatCurrency(total)}</strong><span>Total</span></div>
-              </div>
-              ${item.notes ? `<p class="metric-caption">${escapeHTML(item.notes)}</p>` : ""}
-              <div class="actions-row">
-                <button class="mini-button" type="button" title="Edit menu item" aria-label="Edit menu item" data-action="edit-item" data-type="menuItem" data-id="${item.id}">${ICONS.edit}</button>
-                <button class="mini-button" type="button" title="Delete menu item" aria-label="Delete menu item" data-action="delete-item" data-type="menuItem" data-id="${item.id}">${ICONS.trash}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function renderGuests() {
-        const filtered = state.guests.filter((guest) => {
-          const text = `${guest.name} ${guest.meal} ${guest.relationship} ${guest.side} ${guest.gift} ${guest.notes}`.toLowerCase();
-          return text.includes(filters.guestSearch.toLowerCase())
-            && (filters.guestRsvp === "all" || guest.rsvp === filters.guestRsvp)
-            && (filters.guestSide === "all" || guest.side === filters.guestSide);
-        });
-        const confirmed = state.guests.filter((guest) => guest.rsvp === "confirmed").length;
-        const pending = state.guests.filter((guest) => guest.rsvp === "pending").length;
-        const declined = state.guests.filter((guest) => guest.rsvp === "declined").length;
-        const gifted = state.guests.filter((guest) => String(guest.gift).toLowerCase() === "received").length;
-        qs("[data-guest-hero]").innerHTML = `
-          <p class="hero-panel-title">Attendance</p>
-          <p class="hero-panel-value">${confirmed} confirmed</p>
-          <small>${pending} pending, ${declined} declined, ${state.guests.length} guests total.</small>
-        `;
-        qs("[data-guest-stats]").innerHTML = [
-          metricCard("Confirmed", confirmed, "Guests joining the celebration."),
-          metricCard("Pending", pending, "Gentle reminders to send."),
-          metricCard("Declined", declined, "Not attending."),
-          metricCard("Gifts logged", gifted, "Received gifts tracked.")
-        ].join("");
-        qs("[data-guest-list]").innerHTML = filtered.length ? filtered.map(guestCardHTML).join("") : emptyStateHTML("No guests found", "Adjust filters or add the people you love.");
-      }
-
-      function guestCardHTML(guest) {
-        const table = state.tables.find((item) => item.id === guest.tableId);
-        return `
-          <article class="card guest-card">
-            <div class="card-body guest-card">
-              <div class="card-title-row">
-                <div class="guest-card-head">
-                  <div class="guest-avatar">${initials(guest.name)}</div>
-                  <div class="minw-0">
-                    <h3>${escapeHTML(guest.name)}</h3>
-                    <p>${escapeHTML(guest.relationship || "Guest")}</p>
-                  </div>
-                </div>
-                <span class="status-pill ${guest.rsvp === "confirmed" ? "success" : guest.rsvp === "declined" ? "danger" : "warning"}">${capitalize(guest.rsvp)}</span>
-              </div>
-              <div class="item-meta">
-                <span class="tag side-${sideSlug(guest.side)}">${escapeHTML(titleCase(guest.side))}</span>
-                <span class="pill">${escapeHTML(guest.meal || "Meal TBD")}</span>
-                <span class="pill">${table ? escapeHTML(table.name) : "No table"}</span>
-                <span class="pill">Gift: ${escapeHTML(guest.gift || "N/A")}</span>
-              </div>
-              ${guest.notes ? `<p class="metric-caption">${escapeHTML(guest.notes)}</p>` : ""}
-              <div class="actions-row">
-                <button class="mini-button" type="button" title="Edit guest" aria-label="Edit guest" data-action="edit-item" data-type="guest" data-id="${guest.id}">${ICONS.edit}</button>
-                <button class="mini-button" type="button" title="Delete guest" aria-label="Delete guest" data-action="delete-item" data-type="guest" data-id="${guest.id}">${ICONS.trash}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function renderSeating() {
-        const confirmedGuests = state.guests.filter((guest) => guest.rsvp === "confirmed");
-        const seated = confirmedGuests.filter((guest) => guest.tableId).length;
-        const capacity = sum(state.tables, (table) => table.capacity);
-        qs("[data-seating-hero]").innerHTML = `
-          <p class="hero-panel-title">Seating progress</p>
-          <p class="hero-panel-value">${seated}/${confirmedGuests.length} seated</p>
-          <small>${capacity} total seats across ${state.tables.length} table${state.tables.length === 1 ? "" : "s"}.</small>
-        `;
-        qs("[data-unassigned-list]").innerHTML = confirmedGuests.filter((guest) => !guest.tableId).map(guestChipHTML).join("") || `<p class="drop-hint">Everyone confirmed has a table. Lovely.</p>`;
-        qs("[data-tables-list]").innerHTML = state.tables.map(tableCardHTML).join("") || emptyStateHTML("No tables yet", "Create your first reception table.");
-        bindDragAndDrop();
-      }
-
-      function tableCardHTML(table) {
-        const guests = state.guests.filter((guest) => guest.tableId === table.id);
-        const pct = table.capacity ? clamp((guests.length / table.capacity) * 100, 0, 130) : 0;
-        return `
-          <article class="card table-card">
-            <div class="card-body">
-              <div class="card-title-row">
-                <div>
-                  <h3>${escapeHTML(table.name)}</h3>
-                  <p>${guests.length} of ${table.capacity} seats filled.</p>
-                </div>
-                <div class="actions-row">
-                  <button class="mini-button" type="button" title="Edit table" aria-label="Edit table" data-action="edit-item" data-type="table" data-id="${table.id}">${ICONS.edit}</button>
-                  <button class="mini-button" type="button" title="Remove table" aria-label="Remove table" data-action="remove-table" data-id="${table.id}">${ICONS.trash}</button>
-                </div>
-              </div>
-              <div class="table-visual">
-                <div>
-                  <strong>${escapeHTML(table.name.split(" ")[0])}</strong>
-                  <span>${guests.length}/${table.capacity}</span>
-                </div>
-              </div>
-              <div class="capacity-line">
-                <span>Capacity</span>
-                <span>${Math.round(pct)}%</span>
-              </div>
-              ${meterHTML(clamp(pct, 0, 100), pct > 100)}
-              <div class="table-guests" data-drop-zone="${table.id}">
-                ${guests.map(guestChipHTML).join("") || `<p class="drop-hint">Drop guests here.</p>`}
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function guestChipHTML(guest) {
-        const sideClass = `chip-${sideSlug(guest.side)}`;
-        return `
-          <div class="guest-chip ${selectedGuestForSeating === guest.id ? "selected" : ""}" draggable="true" data-guest-chip="${guest.id}">
-            <span class="chip-dot ${sideClass}"></span>
-            <span>${escapeHTML(guest.name)}</span>
-          </div>
-        `;
-      }
-
-      function bindDragAndDrop() {
-        qsa("[data-guest-chip]").forEach((chip) => {
-          chip.addEventListener("dragstart", (event) => {
-            event.dataTransfer.setData("text/plain", chip.dataset.guestChip);
-            chip.classList.add("dragging");
-          });
-          chip.addEventListener("dragend", () => chip.classList.remove("dragging"));
-        });
-
-        qsa("[data-drop-zone]").forEach((zone) => {
-          zone.addEventListener("dragover", (event) => {
-            event.preventDefault();
-            zone.classList.add("drag-over");
-          });
-          zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
-          zone.addEventListener("drop", (event) => {
-            event.preventDefault();
-            zone.classList.remove("drag-over");
-            const guestId = event.dataTransfer.getData("text/plain");
-            assignGuestToTable(guestId, zone.dataset.dropZone === "unassigned" ? "" : zone.dataset.dropZone);
-          });
-        });
-
-        enableTouchDrag();
-      }
-
-      function enableTouchDrag() {
-        qsa("[data-guest-chip]").forEach((chip) => {
-          chip.addEventListener("click", (event) => {
-            event.stopPropagation();
-            selectedGuestForSeating = chip.dataset.guestChip;
-            renderSeating();
-            showToast("Tap a table or unseated area to move this guest");
-          });
-        });
-
-        qsa("[data-drop-zone]").forEach((zone) => {
-          zone.addEventListener("click", () => {
-            if (!selectedGuestForSeating) return;
-            const target = zone.dataset.dropZone === "unassigned" ? "" : zone.dataset.dropZone;
-            const guestId = selectedGuestForSeating;
-            selectedGuestForSeating = null;
-            assignGuestToTable(guestId, target);
-          });
-        });
-      }
-
-      function assignGuestToTable(guestId, tableId) {
-        const guest = state.guests.find((item) => item.id === guestId);
-        if (!guest) return;
-        if (tableId) {
-          const table = state.tables.find((item) => item.id === tableId);
-          const count = state.guests.filter((item) => item.tableId === tableId).length;
-          if (table && count >= Number(table.capacity || 0) && guest.tableId !== tableId) {
-            showToast(`${table.name} is already full`);
-            return;
-          }
-        }
-        guest.tableId = tableId;
-        saveState();
-        renderSeating();
-        showToast(tableId ? "Guest seated" : "Guest moved to unseated");
-      }
-
-      function renderTimeline() {
-        const filtered = state.tasks.filter((task) => {
-          const text = `${task.title} ${task.notes} ${task.priority} ${task.type}`.toLowerCase();
-          return text.includes(filters.taskSearch.toLowerCase())
-            && (filters.taskStatus === "all" || (filters.taskStatus === "completed" ? task.completed : !task.completed))
-            && (filters.taskPriority === "all" || task.priority === filters.taskPriority);
-        }).sort((a, b) => new Date(`${a.dueDate}T12:00:00`) - new Date(`${b.dueDate}T12:00:00`));
-        const completed = state.tasks.filter((task) => task.completed).length;
-        const overdue = state.tasks.filter((task) => !task.completed && daysUntil(task.dueDate) < 0).length;
-        qs("[data-task-hero]").innerHTML = `
-          <p class="hero-panel-title">Checklist rhythm</p>
-          <p class="hero-panel-value">${completed}/${state.tasks.length} done</p>
-          <small>${overdue ? `${overdue} overdue item${overdue === 1 ? "" : "s"} need attention.` : "No overdue tasks. Soft applause."}</small>
-        `;
-        qs("[data-calendar]").innerHTML = calendarHTML();
-        qs("[data-upcoming-deadlines]").innerHTML = upcomingDeadlinesHTML();
-        qs("[data-task-list]").innerHTML = filtered.length ? filtered.map(taskCardHTML).join("") : emptyStateHTML("No tasks found", "Add a milestone or adjust the current filters.");
-      }
-
-      function calendarHTML() {
-        const date = state.settings.weddingDate ? new Date(`${state.settings.weddingDate}T12:00:00`) : new Date();
-        const year = date.getFullYear();
-        const month = date.getMonth();
-        const first = new Date(year, month, 1);
-        const last = new Date(year, month + 1, 0);
-        const startOffset = first.getDay();
-        const totalCells = Math.ceil((startOffset + last.getDate()) / 7) * 7;
-        const taskDays = new Set(state.tasks.map((task) => task.dueDate).filter(Boolean));
-        const wedding = state.settings.weddingDate;
-        const labels = ["S", "M", "T", "W", "T", "F", "S"].map((label) => `<div class="calendar-label">${label}</div>`).join("");
-        const cells = [];
-        for (let index = 0; index < totalCells; index += 1) {
-          const dayNum = index - startOffset + 1;
-          if (dayNum < 1 || dayNum > last.getDate()) {
-            cells.push(`<div class="calendar-day" aria-hidden="true"></div>`);
-            continue;
-          }
-          const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
-          cells.push(`<div class="calendar-day ${taskDays.has(iso) ? "has-task" : ""} ${iso === wedding ? "wedding-day" : ""}">${dayNum}</div>`);
-        }
-        return `
-          <div class="card-title-row">
-            <div>
-              <h3>${formatDate(`${year}-${String(month + 1).padStart(2, "0")}-01`, { month: "long", year: "numeric" })}</h3>
-              <p>Calendar-style view for the wedding month.</p>
-            </div>
-          </div>
-          <div class="calendar-grid">${labels}${cells.join("")}</div>
-        `;
-      }
-
-      function upcomingDeadlinesHTML() {
-        const upcoming = getUpcomingTasks(6);
-        return `
-          <div class="card-title-row">
-            <div>
-              <h3>Upcoming deadlines</h3>
-              <p>The next practical steps in date order.</p>
-            </div>
-          </div>
-          <div class="list-stack">
-            ${upcoming.length ? upcoming.map(taskCompactHTML).join("") : emptyStateHTML("No open deadlines", "Your task list is beautifully clear.")}
-          </div>
-        `;
-      }
-
-      function taskCardHTML(task) {
-        const due = daysUntil(task.dueDate);
-        return `
-          <article class="card task-card ${task.completed ? "completed" : ""}">
-            <div class="card-body task-card">
-              <div class="task-main">
-                <button class="check-button ${task.completed ? "checked" : ""}" type="button" title="Toggle completed" aria-label="Toggle completed" data-action="toggle-task" data-id="${task.id}">
-                  ${ICONS.check}
-                </button>
-                <div class="item-fill">
-                  <div class="card-title-row tight-title-row">
-                    <div>
-                      <h3>${escapeHTML(task.title)}</h3>
-                      <p>${task.completed ? "Completed" : due < 0 ? `${Math.abs(due)} days overdue` : due === 0 ? "Due today" : `Due in ${due} days`}</p>
-                    </div>
-                    <span class="status-pill ${priorityClass(task.priority)}">${capitalize(task.priority)}</span>
-                  </div>
-                  <div class="item-meta">
-                    <span class="pill">${ICONS.calendar}${formatDate(task.dueDate, { month: "short", day: "numeric" })}</span>
-                    <span class="pill">${escapeHTML(titleCase(task.type || "task"))}</span>
-                  </div>
-                  ${task.notes ? `<p class="metric-caption task-note">${escapeHTML(task.notes)}</p>` : ""}
-                </div>
-              </div>
-              <div class="actions-row">
-                <button class="mini-button" type="button" title="Edit task" aria-label="Edit task" data-action="edit-item" data-type="task" data-id="${task.id}">${ICONS.edit}</button>
-                <button class="mini-button" type="button" title="Delete task" aria-label="Delete task" data-action="delete-item" data-type="task" data-id="${task.id}">${ICONS.trash}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function renderCeremony() {
-        const schedule = state.ceremony.schedule || [];
-        qs("[data-ceremony-hero]").innerHTML = `
-          <p class="hero-panel-title">Ceremony flow</p>
-          <p class="hero-panel-value">${schedule.length} blocks</p>
-          <small>${escapeHTML(state.ceremony.venue || state.settings.weddingVenue || "Venue details")} with ${escapeHTML(state.ceremony.officiant || "officiant TBD")}.</small>
-        `;
-        qs("[data-venue-details]").innerHTML = `
-          <div class="card-title-row">
-            <div>
-              <h3>Venue details</h3>
-              <p>${escapeHTML(state.ceremony.address || "Add address and arrival notes.")}</p>
-            </div>
-            <button class="mini-button" type="button" title="Edit ceremony details" aria-label="Edit ceremony details" data-action="edit-item" data-type="ceremonyDetails" data-id="details">${ICONS.edit}</button>
-          </div>
-          <div class="list-stack">
-            <div class="compact-item"><div><strong>${escapeHTML(state.ceremony.venue || state.settings.weddingVenue || "Venue TBD")}</strong><small>Venue</small></div><span class="pill">Ceremony</span></div>
-            <div class="compact-item"><div><strong>${escapeHTML(state.ceremony.officiant || "Officiant TBD")}</strong><small>Officiant</small></div><span class="pill">Lead</span></div>
-            <div class="compact-item"><div><strong>${escapeHTML(state.ceremony.notes || "No notes yet")}</strong><small>Notes</small></div></div>
-          </div>
-        `;
-        qs("[data-rehearsal-details]").innerHTML = `
-          <div class="card-title-row">
-            <div>
-              <h3>Rehearsal plan</h3>
-              <p>${formatDate(state.ceremony.rehearsalDate)}</p>
-            </div>
-          </div>
-          <p class="metric-caption">${escapeHTML(state.ceremony.rehearsalNotes || "Add rehearsal notes for the wedding party.")}</p>
-        `;
-        qs("[data-ceremony-list]").innerHTML = schedule.length ? schedule.map(scheduleCardHTML).join("") : emptyStateHTML("No ceremony blocks", "Add the first moment in your ceremony flow.");
-      }
-
-      function scheduleCardHTML(item) {
-        return `
-          <article class="card schedule-card">
-            <div class="card-body schedule-card">
-              <div class="card-title-row">
-                <div>
-                  <h3>${escapeHTML(item.time)} - ${escapeHTML(item.title)}</h3>
-                  <p>${escapeHTML(item.music || "No music cue")}</p>
-                </div>
-                <div class="actions-row">
-                  <button class="mini-button" type="button" title="Edit ceremony block" aria-label="Edit ceremony block" data-action="edit-item" data-type="ceremony" data-id="${item.id}">${ICONS.edit}</button>
-                  <button class="mini-button" type="button" title="Delete ceremony block" aria-label="Delete ceremony block" data-action="delete-item" data-type="ceremony" data-id="${item.id}">${ICONS.trash}</button>
-                </div>
-              </div>
-              ${item.notes ? `<p class="metric-caption">${escapeHTML(item.notes)}</p>` : ""}
-            </div>
-          </article>
-        `;
-      }
-
-      function renderVendors() {
-        const filtered = state.vendors.filter((vendor) => {
-          const text = `${vendor.name} ${vendor.category} ${vendor.contact} ${vendor.phone} ${vendor.email} ${vendor.notes}`.toLowerCase();
-          return text.includes(filters.vendorSearch.toLowerCase())
-            && (filters.vendorCategory === "all" || vendor.category === filters.vendorCategory)
-            && (filters.vendorStatus === "all" || vendor.status === filters.vendorStatus);
-        });
-        const booked = state.vendors.filter((vendor) => vendor.status === "booked").length;
-        const quoted = sum(state.vendors, (vendor) => vendor.quoted);
-        const paid = sum(state.vendors, (vendor) => vendor.paid);
-        qs("[data-vendor-hero]").innerHTML = `
-          <p class="hero-panel-title">Vendor clarity</p>
-          <p class="hero-panel-value">${booked} booked</p>
-          <small>${formatCurrency(paid)} paid against ${formatCurrency(quoted)} in vendor quotes.</small>
-        `;
-        qs("[data-vendor-stats]").innerHTML = [
-          metricCard("Booked", booked, "Confirmed vendor partners."),
-          metricCard("Shortlisted", state.vendors.filter((vendor) => vendor.status === "shortlisted").length, "Options worth comparing."),
-          metricCard("Quoted", formatCurrency(quoted), "Total vendor quote value."),
-          metricCard("Paid", formatCurrency(paid), "Vendor payments tracked.")
-        ].join("");
-        qs("[data-vendor-list]").innerHTML = filtered.length ? filtered.map(vendorCardHTML).join("") : emptyStateHTML("No vendors found", "Try another filter or add a vendor card.");
-      }
-
-      function vendorCardHTML(vendor) {
-        const paidPct = vendor.quoted ? clamp((vendor.paid / vendor.quoted) * 100, 0, 100) : 0;
-        return `
-          <article class="card vendor-card">
-            <div class="card-body vendor-card">
-              <div class="card-title-row">
-                <div>
-                  <h3>${escapeHTML(vendor.name)}</h3>
-                  <p>${escapeHTML(vendor.contact || "No contact")} - ${escapeHTML(vendor.category)}</p>
-                </div>
-                <span class="status-pill ${vendor.status === "booked" ? "success" : vendor.status === "shortlisted" ? "warning" : ""}">${capitalize(vendor.status)}</span>
-              </div>
-              <div class="vendor-score">
-                <div class="score-box"><strong>${formatCurrency(vendor.quoted)}</strong><span>Quote</span></div>
-                <div class="score-box"><strong>${formatCurrency(vendor.paid)}</strong><span>Paid</span></div>
-                <div class="score-box"><strong>${Number(vendor.rating || 0)}/5</strong><span>Fit</span></div>
-              </div>
-              <div>
-                <div class="capacity-line"><span>Payment progress</span><span>${Math.round(paidPct)}%</span></div>
-                ${meterHTML(paidPct)}
-              </div>
-              <div class="item-meta">
-                ${vendor.phone ? `<span class="pill">${escapeHTML(vendor.phone)}</span>` : ""}
-                ${vendor.email ? `<span class="pill">${escapeHTML(vendor.email)}</span>` : ""}
-              </div>
-              ${vendor.notes ? `<p class="metric-caption">${escapeHTML(vendor.notes)}</p>` : ""}
-              <div class="actions-row">
-                <button class="mini-button" type="button" title="Edit vendor" aria-label="Edit vendor" data-action="edit-item" data-type="vendor" data-id="${vendor.id}">${ICONS.edit}</button>
-                <button class="mini-button" type="button" title="Delete vendor" aria-label="Delete vendor" data-action="delete-item" data-type="vendor" data-id="${vendor.id}">${ICONS.trash}</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      function renderSettings() {
-        const form = qs("[data-settings-form]");
-        form.coupleNames.value = state.settings.coupleNames || "";
-        form.weddingDate.value = state.settings.weddingDate || "";
-        form.budgetAmount.value = state.settings.budgetAmount || "";
-        form.currency.value = state.settings.currency || "GBP";
-        form.weddingVenue.value = state.settings.weddingVenue || "";
-
-        qs("[data-theme-swatches]").innerHTML = THEME_STYLES.map((theme) => `
-          <button class="swatch-button ${state.settings.themeStyle === theme.id ? "active" : ""}" type="button" data-action="theme-style" data-theme-style="${theme.id}" aria-label="${theme.label} theme">
-            <span class="swatch-strip swatch-${theme.id}"><span></span><span></span><span></span><span></span></span>
-            <strong>${theme.label}</strong>
-          </button>
-        `).join("");
-
-        const toggle = qs('[data-action="toggle-dark"]');
-        toggle.classList.toggle("active", Boolean(state.settings.darkMode));
-        toggle.setAttribute("aria-pressed", String(Boolean(state.settings.darkMode)));
-      }
-
-      function updateSettingsFromForm() {
-        const form = qs("[data-settings-form]");
-        state.settings.coupleNames = form.coupleNames.value.trim();
-        state.settings.weddingDate = form.weddingDate.value;
-        state.settings.budgetAmount = Number(form.budgetAmount.value || 0);
-        state.settings.currency = form.currency.value;
-        state.settings.weddingVenue = form.weddingVenue.value.trim();
-        if (!state.ceremony.venue) state.ceremony.venue = state.settings.weddingVenue;
-        saveState();
-        renderSharedChrome();
-        if (activeSection !== "settings") renderCurrentSection();
-      }
-
-      function applyTheme() {
-        document.documentElement.dataset.theme = state.settings.darkMode ? "dark" : "light";
-        document.documentElement.dataset.themeStyle = state.settings.themeStyle || "classic";
-        qs('meta[name="theme-color"]').setAttribute("content", state.settings.darkMode ? "#181513" : "#f7efe7");
-      }
-
-      function setThemeStyle(style) {
-        state.settings.themeStyle = style;
-        saveState();
-        applyTheme();
-        renderSettings();
-        showToast("Theme updated");
-      }
-
-      function toggleDarkMode() {
-        state.settings.darkMode = !state.settings.darkMode;
-        saveState();
-        applyTheme();
-        renderSettings();
-        showToast(state.settings.darkMode ? "Dark mode on" : "Dark mode off");
-      }
-
-      function openCreateForSection() {
-        const map = {
-          dashboard: "task",
-          budget: "expense",
-          guests: "guest",
-          seating: "table",
-          timeline: "task",
-          ceremony: "ceremony",
-          vendors: "vendor",
-          settings: "expense"
-        };
-        openEdit(map[activeSection] || "task", null);
-      }
-
-      function openEdit(type, id) {
-        const data = getItem(type, id);
-        modalContext = { type, id };
-        const config = modalConfig(type, data);
-        qs("[data-modal-title]").textContent = `${id ? "Edit" : "Add"} ${config.label}`;
-        qs("[data-modal-description]").textContent = config.description;
-        qs("[data-modal-content]").innerHTML = config.html;
-        qs("[data-modal-submit]").textContent = id ? "Save changes" : `Add ${config.label}`;
-        qs("[data-modal-backdrop]").classList.add("active");
-        setTimeout(() => qs("[data-modal-content] input, [data-modal-content] select, [data-modal-content] textarea")?.focus(), 60);
-      }
-
-      function closeModal() {
-        qs("[data-modal-backdrop]").classList.remove("active");
-        modalContext = null;
-      }
-
-      function modalConfig(type, data) {
-        const vendors = `<option value="">No linked vendor</option>${state.vendors.map((vendor) => `<option value="${vendor.id}" ${data?.vendorId === vendor.id ? "selected" : ""}>${escapeHTML(vendor.name)}</option>`).join("")}`;
-        const tableOptions = `<option value="">No table yet</option>${state.tables.map((table) => `<option value="${table.id}" ${data?.tableId === table.id ? "selected" : ""}>${escapeHTML(table.name)}</option>`).join("")}`;
-        const configs = {
-          expense: {
-            label: "expense",
-            description: "Track a cost, payment status, category, and linked vendor.",
-            html: `
-              <div class="form-grid">
-                ${field("Title", "title", "text", data?.title || "", "Venue deposit")}
-                ${selectField("Category", "category", CATEGORIES, data?.category || "Venue")}
-                ${field("Amount", "amount", "number", data?.amount || "", "1200", 'min="0" step="1"')}
-                ${selectField("Linked vendor", "vendorId", null, data?.vendorId || "", vendors)}
-                ${field("Due date", "dueDate", "date", data?.dueDate || todayISO())}
-                ${selectField("Payment status", "paid", [{ value: "false", label: "Unpaid" }, { value: "true", label: "Paid" }], String(Boolean(data?.paid)))}
-                ${textareaField("Notes", "notes", data?.notes || "", "Helpful details, invoice notes, decisions.")}
-              </div>
-            `
-          },
-          menuItem: {
-            label: "menu item",
-            description: "Cost a food category, menu choice, and guest count.",
-            html: `
-              <div class="form-grid">
-                ${field("Menu item", "title", "text", data?.title || "", "Rose and pistachio dessert")}
-                ${selectField("Food category", "category", FOOD_CATEGORIES, data?.category || "Main")}
-                ${selectField("Menu", "menu", MENU_TYPES, data?.menu || "Wedding breakfast")}
-                ${selectField("Linked vendor", "vendorId", null, data?.vendorId || "", vendors)}
-                ${field("Cost per guest", "costPerGuest", "number", data?.costPerGuest || "", "42", 'min="0" step="0.01"')}
-                ${field("Guest count", "guestCount", "number", data?.guestCount || confirmedGuestCount(), "64", 'min="0" step="1"')}
-                ${textareaField("Notes", "notes", data?.notes || "", "Dietary notes, serving style, tasting feedback.")}
-              </div>
-            `
-          },
-          guest: {
-            label: "guest",
-            description: "Track RSVP, meals, side, gifts, and seating.",
-            html: `
-              <div class="form-grid">
-                ${field("Name", "name", "text", data?.name || "", "Ava Bennett")}
-                ${field("Relationship", "relationship", "text", data?.relationship || "", "Cousin")}
-                ${selectField("RSVP", "rsvp", ["confirmed", "pending", "declined"], data?.rsvp || "pending")}
-                ${field("Meal preference", "meal", "text", data?.meal || "", "Vegetarian")}
-                ${selectField("Side assignment", "side", ["bride family", "groom family", "friends", "coworkers"], data?.side || "friends")}
-                ${field("Gift tracking", "gift", "text", data?.gift || "", "Pending")}
-                ${selectField("Table", "tableId", null, data?.tableId || "", tableOptions)}
-                ${textareaField("Notes", "notes", data?.notes || "", "Accessibility, plus-one, relationship notes.")}
-              </div>
-            `
-          },
-          table: {
-            label: "table",
-            description: "Create a reception table with a capacity limit.",
-            html: `
-              <div class="form-grid">
-                ${field("Table name", "name", "text", data?.name || "", "Rose Table")}
-                ${field("Capacity", "capacity", "number", data?.capacity || 8, "8", 'min="1" step="1"')}
-              </div>
-            `
-          },
-          task: {
-            label: "task",
-            description: "Add a milestone, due date, priority, and completion state.",
-            html: `
-              <div class="form-grid">
-                ${field("Title", "title", "text", data?.title || "", "Confirm final menu")}
-                ${field("Due date", "dueDate", "date", data?.dueDate || todayISO())}
-                ${selectField("Priority", "priority", ["high", "medium", "low"], data?.priority || "medium")}
-                ${selectField("Type", "type", ["checklist", "milestone", "ceremony", "wedding day"], data?.type || "checklist")}
-                ${selectField("Status", "completed", [{ value: "false", label: "Open" }, { value: "true", label: "Completed" }], String(Boolean(data?.completed)))}
-                ${textareaField("Notes", "notes", data?.notes || "", "What needs to happen?")}
-              </div>
-            `
-          },
-          ceremony: {
-            label: "ceremony block",
-            description: "Add a ceremony moment, music cue, and notes.",
-            html: `
-              <div class="form-grid">
-                ${field("Time", "time", "time", data?.time || "14:00")}
-                ${field("Title", "title", "text", data?.title || "", "Processional")}
-                ${field("Music or song", "music", "text", data?.music || "", "Canon in D")}
-                ${textareaField("Notes", "notes", data?.notes || "", "People involved, cues, reminders.")}
-              </div>
-            `
-          },
-          ceremonyDetails: {
-            label: "ceremony details",
-            description: "Update venue, officiant, rehearsal, and notes.",
-            html: `
-              <div class="form-grid">
-                ${field("Venue", "venue", "text", state.ceremony.venue || state.settings.weddingVenue || "", "Rosewood Garden House")}
-                ${field("Address", "address", "text", state.ceremony.address || "", "14 Meadow Lane")}
-                ${field("Officiant", "officiant", "text", state.ceremony.officiant || "", "Amelia Hart")}
-                ${field("Rehearsal date", "rehearsalDate", "date", state.ceremony.rehearsalDate || todayISO())}
-                ${textareaField("Rehearsal notes", "rehearsalNotes", state.ceremony.rehearsalNotes || "", "Walkthrough reminders.")}
-                ${textareaField("Ceremony notes", "notes", state.ceremony.notes || "", "Weather plan, cues, venue notes.")}
-              </div>
-            `
-          },
-          vendor: {
-            label: "vendor",
-            description: "Track contact, quote, payment, status, and comparison notes.",
-            html: `
-              <div class="form-grid">
-                ${field("Vendor name", "name", "text", data?.name || "", "Moss & Petal")}
-                ${selectField("Category", "category", VENDOR_CATEGORIES, data?.category || "Florals")}
-                ${field("Contact", "contact", "text", data?.contact || "", "Iris Cole")}
-                ${field("Phone", "phone", "tel", data?.phone || "", "+44 7700 900000")}
-                ${field("Email", "email", "email", data?.email || "", "hello@example.com")}
-                ${selectField("Status", "status", ["booked", "shortlisted", "researching"], data?.status || "researching")}
-                ${field("Quoted", "quoted", "number", data?.quoted || "", "3200", 'min="0" step="1"')}
-                ${field("Paid", "paid", "number", data?.paid || "", "500", 'min="0" step="1"')}
-                ${selectField("Visual fit", "rating", [1, 2, 3, 4, 5].map((num) => ({ value: String(num), label: `${num} / 5` })), String(data?.rating || 3))}
-                ${textareaField("Notes", "notes", data?.notes || "", "Comparison details, contract notes, mood.")}
-              </div>
-            `
-          }
-        };
-        return configs[type];
-      }
-
-      function submitModal(event) {
-        event.preventDefault();
-        if (!modalContext) return;
-        const formData = Object.fromEntries(new FormData(event.currentTarget).entries());
-        const { type, id } = modalContext;
-
-        if (type === "expense") {
-          const item = {
-            id: id || uid("exp"),
-            title: formData.title.trim() || "Untitled expense",
-            category: formData.category,
-            amount: Number(formData.amount || 0),
-            vendorId: formData.vendorId,
-            paid: formData.paid === "true",
-            dueDate: formData.dueDate,
-            notes: formData.notes.trim()
-          };
-          upsert("expenses", item);
-        }
-        if (type === "menuItem") {
-          const item = {
-            id: id || uid("menu"),
-            title: formData.title.trim() || "Untitled menu item",
-            category: formData.category,
-            menu: formData.menu,
-            vendorId: formData.vendorId,
-            costPerGuest: Number(formData.costPerGuest || 0),
-            guestCount: Math.max(0, Number(formData.guestCount || 0)),
-            notes: formData.notes.trim()
-          };
-          upsert("menuItems", item);
-        }
-        if (type === "guest") {
-          const item = {
-            id: id || uid("guest"),
-            name: formData.name.trim() || "Unnamed guest",
-            rsvp: formData.rsvp,
-            meal: formData.meal.trim(),
-            relationship: formData.relationship.trim(),
-            side: formData.side,
-            gift: formData.gift.trim(),
-            tableId: formData.rsvp === "confirmed" ? formData.tableId : "",
-            notes: formData.notes.trim()
-          };
-          upsert("guests", item);
-        }
-        if (type === "table") {
-          const item = {
-            id: id || uid("table"),
-            name: formData.name.trim() || "New Table",
-            capacity: Math.max(1, Number(formData.capacity || 1))
-          };
-          upsert("tables", item);
-        }
-        if (type === "task") {
-          const item = {
-            id: id || uid("task"),
-            title: formData.title.trim() || "Untitled task",
-            dueDate: formData.dueDate,
-            priority: formData.priority,
-            type: formData.type,
-            completed: formData.completed === "true",
-            notes: formData.notes.trim()
-          };
-          upsert("tasks", item);
-        }
-        if (type === "ceremony") {
-          const item = {
-            id: id || uid("cer"),
-            time: formData.time,
-            title: formData.title.trim() || "Ceremony moment",
-            music: formData.music.trim(),
-            notes: formData.notes.trim()
-          };
-          upsertCeremony(item);
-        }
-        if (type === "ceremonyDetails") {
-          state.ceremony.venue = formData.venue.trim();
-          state.ceremony.address = formData.address.trim();
-          state.ceremony.officiant = formData.officiant.trim();
-          state.ceremony.rehearsalDate = formData.rehearsalDate;
-          state.ceremony.rehearsalNotes = formData.rehearsalNotes.trim();
-          state.ceremony.notes = formData.notes.trim();
-          state.settings.weddingVenue = state.ceremony.venue || state.settings.weddingVenue;
-        }
-        if (type === "vendor") {
-          const item = {
-            id: id || uid("ven"),
-            name: formData.name.trim() || "Unnamed vendor",
-            category: formData.category,
-            contact: formData.contact.trim(),
-            phone: formData.phone.trim(),
-            email: formData.email.trim(),
-            status: formData.status,
-            quoted: Number(formData.quoted || 0),
-            paid: Number(formData.paid || 0),
-            rating: Number(formData.rating || 3),
-            notes: formData.notes.trim()
-          };
-          upsert("vendors", item);
-        }
-
-        saveState(true);
-        closeModal();
-        renderAll();
-      }
-
-      function upsert(collection, item) {
-        const index = state[collection].findIndex((existing) => existing.id === item.id);
-        if (index >= 0) state[collection][index] = item;
-        else state[collection].push(item);
-      }
-
-      function upsertCeremony(item) {
-        const index = state.ceremony.schedule.findIndex((existing) => existing.id === item.id);
-        if (index >= 0) state.ceremony.schedule[index] = item;
-        else state.ceremony.schedule.push(item);
-        state.ceremony.schedule.sort((a, b) => String(a.time).localeCompare(String(b.time)));
-      }
-
-      function deleteItem(type, id) {
-        if (!id || !confirm("Delete this item from your local planner?")) return;
-        const map = {
-          expense: "expenses",
-          menuItem: "menuItems",
-          guest: "guests",
-          table: "tables",
-          task: "tasks",
-          vendor: "vendors"
-        };
-        if (type === "ceremony") {
-          state.ceremony.schedule = state.ceremony.schedule.filter((item) => item.id !== id);
-        } else if (map[type]) {
-          state[map[type]] = state[map[type]].filter((item) => item.id !== id);
-          if (type === "table") state.guests.forEach((guest) => { if (guest.tableId === id) guest.tableId = ""; });
-          if (type === "vendor") state.expenses.forEach((expense) => { if (expense.vendorId === id) expense.vendorId = ""; });
-        }
-        saveState();
-        renderAll();
-        showToast("Deleted locally");
-      }
-
-      function removeTable(id) {
-        deleteItem("table", id);
-      }
-
-      function getItem(type, id) {
-        if (!id) return null;
-        const map = {
-          expense: ["expenses"],
-          menuItem: ["menuItems"],
-          guest: ["guests"],
-          table: ["tables"],
-          task: ["tasks"],
-          vendor: ["vendors"],
-          ceremony: ["ceremony", "schedule"]
-        };
-        if (type === "ceremonyDetails") return state.ceremony;
-        const path = map[type];
-        if (!path) return null;
-        const collection = path.length === 1 ? state[path[0]] : state[path[0]][path[1]];
-        return collection.find((item) => item.id === id) || null;
-      }
-
-      function toggleTask(id) {
-        const task = state.tasks.find((item) => item.id === id);
-        if (!task) return;
-        task.completed = !task.completed;
-        saveState();
-        renderTimeline();
-        renderDashboard();
-        showToast(task.completed ? "Task completed" : "Task reopened");
-      }
-
-      function addTable() {
-        openEdit("table", null);
-      }
-
-      function autoBalanceTables() {
-        if (!state.tables.length) {
-          showToast("Add a table first");
-          return;
-        }
-        const confirmed = state.guests.filter((guest) => guest.rsvp === "confirmed");
-        state.guests.forEach((guest) => { if (guest.rsvp === "confirmed") guest.tableId = ""; });
-        const tableLoads = state.tables.map((table) => ({ ...table, count: 0 }));
-        confirmed.forEach((guest) => {
-          const target = tableLoads
-            .filter((table) => table.count < Number(table.capacity || 0))
-            .sort((a, b) => (a.count / a.capacity) - (b.count / b.capacity))[0];
-          if (target) {
-            guest.tableId = target.id;
-            target.count += 1;
-          }
-        });
-        saveState();
-        renderSeating();
-        showToast("Seating auto-balanced");
-      }
-
-      function submitOnboarding(event) {
-        event.preventDefault();
-        const formData = Object.fromEntries(new FormData(event.currentTarget).entries());
-        state.settings.coupleNames = formData.coupleNames.trim() || state.settings.coupleNames;
-        state.settings.weddingDate = formData.weddingDate || state.settings.weddingDate;
-        state.settings.budgetAmount = Number(formData.budgetAmount || state.settings.budgetAmount);
-        state.settings.currency = formData.currency || state.settings.currency;
-        state.settings.weddingVenue = formData.weddingVenue.trim() || state.settings.weddingVenue;
-        state.ceremony.venue = state.settings.weddingVenue;
-        completeOnboarding();
-      }
-
-      function openOnboarding() {
-        const form = qs("[data-onboarding-form]");
-        form.coupleNames.value = state.settings.coupleNames || "";
-        form.weddingDate.value = state.settings.weddingDate || "";
-        form.budgetAmount.value = state.settings.budgetAmount || "";
-        form.currency.value = state.settings.currency || "GBP";
-        form.weddingVenue.value = state.settings.weddingVenue || "";
-        qs("[data-onboarding-backdrop]").classList.add("active");
-      }
-
-      function completeOnboarding() {
-        state.onboardingComplete = true;
-        saveState();
-        qs("[data-onboarding-backdrop]").classList.remove("active");
-        renderAll();
-        showToast("Planner ready");
-      }
-
-      function exportJSON() {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        const names = (state.settings.coupleNames || "wedding").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        link.href = url;
-        link.download = `${names || "wedding"}-planner-backup.json`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-        showToast("JSON backup downloaded");
-      }
-
-      function importJSON(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const imported = normalizeState(JSON.parse(reader.result));
-            state = imported;
-            state.onboardingComplete = true;
-            saveState();
-            applyTheme();
-            renderAll();
-            showToast("Planner restored");
-          } catch (error) {
-            showToast("That JSON could not be imported");
-          }
-        };
-        reader.readAsText(file);
-      }
-
-      function resetPlanner() {
-        if (!confirm("Reset all planner data stored in this browser?")) return;
-        state = defaultState();
-        state.onboardingComplete = true;
-        saveState();
-        applyTheme();
-        renderAll();
-        switchSection("dashboard");
-        showToast("Planner reset");
-      }
-
-      function focusCurrentSearch() {
-        const section = qs(`#${activeSection}`);
-        const search = section?.querySelector('input[type="search"]');
-        if (search) search.focus();
-        else switchSection("settings");
-      }
-
-      function calculateReadiness() {
-        const vendorScore = state.vendors.length ? (state.vendors.filter((vendor) => vendor.status === "booked").length / state.vendors.length) * 25 : 0;
-        const guestScore = state.guests.length ? (state.guests.filter((guest) => guest.rsvp !== "pending").length / state.guests.length) * 25 : 0;
-        const taskScore = state.tasks.length ? (state.tasks.filter((task) => task.completed).length / state.tasks.length) * 25 : 0;
-        const expenseScore = state.expenses.length ? (state.expenses.filter((expense) => expense.paid).length / state.expenses.length) * 15 : 0;
-        const seatingScore = state.guests.filter((guest) => guest.rsvp === "confirmed").length
-          ? (state.guests.filter((guest) => guest.rsvp === "confirmed" && guest.tableId).length / state.guests.filter((guest) => guest.rsvp === "confirmed").length) * 10
-          : 0;
-        return Math.round(vendorScore + guestScore + taskScore + expenseScore + seatingScore);
-      }
-
-      function getUpcomingTasks(limit) {
-        return state.tasks
-          .filter((task) => !task.completed)
-          .sort((a, b) => new Date(`${a.dueDate}T12:00:00`) - new Date(`${b.dueDate}T12:00:00`))
-          .slice(0, limit);
-      }
-
-      function taskCompactHTML(task) {
-        const due = daysUntil(task.dueDate);
-        return `
-          <div class="compact-item">
-            <div class="minw-0">
-              <strong>${escapeHTML(task.title)}</strong>
-              <small>${due < 0 ? `${Math.abs(due)} days overdue` : due === 0 ? "Due today" : `Due ${formatDate(task.dueDate, { month: "short", day: "numeric" })}`}</small>
-            </div>
-            <span class="status-pill ${priorityClass(task.priority)}">${capitalize(task.priority)}</span>
-          </div>
-        `;
-      }
-
-      function vendorCompactHTML(vendor) {
-        return `
-          <div class="compact-item">
-            <div class="minw-0">
-              <strong>${escapeHTML(vendor.name)}</strong>
-              <small>${escapeHTML(vendor.category)} - ${escapeHTML(vendor.contact || "No contact")}</small>
-            </div>
-            <span class="status-pill ${vendor.status === "booked" ? "success" : vendor.status === "shortlisted" ? "warning" : ""}">${capitalize(vendor.status)}</span>
-          </div>
-        `;
-      }
-
-      function meterHTML(value, danger = false) {
-        const pct = Math.round(clamp(Number(value || 0), 0, 100));
-        return `<progress class="meter ${danger ? "danger" : ""}" max="100" value="${pct}">${pct}%</progress>`;
-      }
-
-      function progressRingHTML(value) {
-        const pct = Math.round(clamp(Number(value || 0), 0, 100));
-        return `
-          <div class="progress-ring" role="img" aria-label="${pct}% ready">
-            <svg viewBox="0 0 116 116" aria-hidden="true">
-              <circle class="ring-bg" cx="58" cy="58" r="48" pathLength="100"></circle>
-              <circle class="ring-fg" cx="58" cy="58" r="48" pathLength="100" stroke-dasharray="${pct} 100"></circle>
-            </svg>
-            <span>${pct}%</span>
-          </div>
-        `;
-      }
-
-      function drawBudgetPie() {
-        const canvas = qs("[data-pie-canvas]");
-        if (!canvas) return;
-        const ctx = canvas.getContext("2d");
-        const totals = categoryTotals(state.expenses, "category", "amount").filter((item) => item.total > 0);
-        const size = 260;
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = size * dpr;
-        canvas.height = size * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, size, size);
-
-        const styles = getComputedStyle(document.documentElement);
-        const colors = ["--gold", "--rose", "--sage", "--champagne"].map((name) => styles.getPropertyValue(name).trim());
-        colors.push("#b9a9a2", "#9cae9d");
-        const total = sum(totals, (item) => item.total);
-        const center = size / 2;
-        const radius = 104;
-
-        if (!total) {
-          ctx.fillStyle = "rgba(185, 150, 84, 0.18)";
-          ctx.beginPath();
-          ctx.arc(center, center, radius, 0, Math.PI * 2);
-          ctx.fill();
-          return;
-        }
-
-        let start = -Math.PI / 2;
-        totals.forEach((item, index) => {
-          const slice = (item.total / total) * Math.PI * 2;
-          ctx.fillStyle = colors[index % colors.length];
-          ctx.beginPath();
-          ctx.moveTo(center, center);
-          ctx.arc(center, center, radius, start, start + slice);
-          ctx.closePath();
-          ctx.fill();
-          start += slice;
-        });
-
-        ctx.fillStyle = styles.getPropertyValue("--surface").trim();
-        ctx.beginPath();
-        ctx.arc(center, center, 58, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      function metricCard(label, value, caption) {
-        return `
-          <div class="card">
-            <div class="card-body metric">
-              <span class="metric-label">${escapeHTML(label)}</span>
-              <p class="metric-value">${escapeHTML(value)}</p>
-              <p class="metric-caption">${escapeHTML(caption)}</p>
-            </div>
-          </div>
-        `;
-      }
-
-      function emptyStateHTML(title, copy) {
-        return `
-          <div class="empty-state">
-            <div class="empty-illustration" aria-hidden="true"></div>
-            <h3>${escapeHTML(title)}</h3>
-            <p>${escapeHTML(copy)}</p>
-          </div>
-        `;
-      }
-
-      function categoryTotals(items, key, valueKey) {
-        const totals = new Map();
-        items.forEach((item) => {
-          const label = item[key] || "Other";
-          totals.set(label, (totals.get(label) || 0) + Number(item[valueKey] || 0));
-        });
-        return Array.from(totals, ([label, total]) => ({ label, total })).sort((a, b) => b.total - a.total);
-      }
-
-      function menuItemTotal(item) {
-        return Number(item.costPerGuest || 0) * Number(item.guestCount || 0);
-      }
-
-      function confirmedGuestCount() {
-        return state.guests.filter((guest) => guest.rsvp === "confirmed").length;
-      }
-
-      function vendorName(id) {
-        return state.vendors.find((vendor) => vendor.id === id)?.name || "";
-      }
-
-      function initials(name) {
-        return String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "?";
-      }
-
-      function capitalize(value) {
-        return String(value || "").charAt(0).toUpperCase() + String(value || "").slice(1);
-      }
-
-      function titleCase(value) {
-        return String(value || "").replace(/\b\w/g, (char) => char.toUpperCase());
-      }
-
-      function sideSlug(side) {
-        return String(side || "").split(" ")[0] || "friends";
-      }
-
-      function priorityClass(priority) {
-        if (priority === "high") return "danger";
-        if (priority === "medium") return "warning";
-        return "success";
-      }
-
-      function field(label, name, type, value = "", placeholder = "", attrs = "") {
-        return `
-          <div class="field">
-            <label for="modal-${name}">${escapeHTML(label)}</label>
-            <input class="input" id="modal-${name}" name="${name}" type="${type}" value="${escapeHTML(value)}" placeholder="${escapeHTML(placeholder)}" ${attrs}>
-          </div>
-        `;
-      }
-
-      function selectField(label, name, options, value = "", customOptions = "") {
-        let optionsHTML = customOptions;
-        if (Array.isArray(options)) {
-          optionsHTML = options.map((option) => {
-            const opt = typeof option === "object" ? option : { value: option, label: titleCase(option) };
-            return `<option value="${escapeHTML(opt.value)}" ${String(value) === String(opt.value) ? "selected" : ""}>${escapeHTML(opt.label)}</option>`;
-          }).join("");
-        }
-        return `
-          <div class="field">
-            <label for="modal-${name}">${escapeHTML(label)}</label>
-            <select class="select" id="modal-${name}" name="${name}">${optionsHTML}</select>
-          </div>
-        `;
-      }
-
-      function textareaField(label, name, value = "", placeholder = "") {
-        return `
-          <div class="field textarea-field">
-            <label for="modal-${name}">${escapeHTML(label)}</label>
-            <textarea class="textarea" id="modal-${name}" name="${name}" placeholder="${escapeHTML(placeholder)}">${escapeHTML(value)}</textarea>
-          </div>
-        `;
-      }
-
-      function showToast(message) {
-        const toast = qs("[data-toast]");
-        toast.textContent = message;
-        toast.classList.add("active");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("active"), 2400);
-      }
-
-      init();
-    })();
-  </script>
+    </form>
+  </dialog>
+
+  <div class="search-results" id="searchResults" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
